@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodMaster - Monitoring & Kontrol ON/OFF Menu & Modifier</title>
+
+  <!-- Bootstrap 5 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- Top App Navigation -->
+  <nav class="app-navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span>FoodMaster</span>
+        <span class="brand-dot"></span>
+      </a>
+
+      <!-- User Profile Badge (Fitur Audit Log, Staff & Settings dinonaktifkan sesuai permintaan) -->
+      <div class="profile-user-pill"
+        style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 6px 14px; display: inline-flex; align-items: center; gap: 8px;">
+        <i class="bi bi-person-circle text-danger" style="font-size: 19px;"></i>
+        <span class="d-none d-sm-inline fw-semibold text-dark" style="font-size: 13.5px; letter-spacing: -0.2px;">Rian
+          Pratama</span>
+        <span class="profile-role-badge d-none d-md-inline">Owner</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Centered App Container -->
+  <div class="app-frame-container">
+
+    <!-- 1. Pemilih Outlet: Pilih Outlet -->
+    <div class="outlet-picker-card">
+      <div class="outlet-picker-row">
+        <div class="outlet-picker-left">
+          <i class="bi bi-geo-alt-fill text-danger"></i>
+          <span class="outlet-picker-label">Pilih Outlet:</span>
+        </div>
+        <div class="outlet-picker-right" id="outletSelectorWrap">
+          <div class="outlet-select-display" id="outletSelectDisplay" onclick="toggleOutletDropdown(event)">
+            <span class="outlet-sel-dot" id="outletSelDot" style="display:none;"></span>
+            <input type="text" id="outletSearchInput" class="outlet-search-input"
+                   placeholder="Semua Outlet"
+                   oninput="filterOutletDropdown(this.value)"
+                   onkeydown="handleOutletSearchKey(event)"
+                   autocomplete="off">
+            <i class="bi bi-chevron-down outlet-picker-arrow" id="outletPickerArrow"></i>
+          </div>
+          <div class="outlet-dropdown-list" id="outletDropdownList" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- CTA Pilih Outlet Langsung saat 'Semua Outlet' aktif -->
+      <div id="quickOutletCtaWrap" class="quick-outlet-cta-wrap" style="display: none;">
+        <div class="quick-outlet-cta-buttons" id="quickOutletCtaButtons">
+          <button type="button" class="btn-quick-outlet-pill" onclick="handleOutletChange('1')" title="Beralih langsung ke Penyetan Uwenak - Sambikerep">
+            <div class="quick-outlet-pill-top">
+              <span class="quick-outlet-dot" style="background-color: #E2211C;"></span>
+              <span class="quick-outlet-name">Penyetan Uwenak - Sambikerep</span>
+            </div>
+            <div class="quick-outlet-stats-row">
+              <span class="quick-outlet-total">148 Menu</span>
+              <span class="quick-outlet-stat-dot">&bull;</span>
+              <span class="quick-outlet-active">148 ON</span>
+              <span class="quick-outlet-stat-dot">&bull;</span>
+              <span class="quick-outlet-inactive">0 OFF</span>
+            </div>
+          </button>
+          <button type="button" class="btn-quick-outlet-pill" onclick="handleOutletChange('2')" title="Beralih langsung ke Penyetan Uwenak - Gwalk Citraland">
+            <div class="quick-outlet-pill-top">
+              <span class="quick-outlet-dot" style="background-color: #00B14F;"></span>
+              <span class="quick-outlet-name">Penyetan Uwenak - Gwalk Citraland</span>
+            </div>
+            <div class="quick-outlet-stats-row">
+              <span class="quick-outlet-total">88 Menu</span>
+              <span class="quick-outlet-stat-dot">&bull;</span>
+              <span class="quick-outlet-active">84 ON</span>
+              <span class="quick-outlet-stat-dot">&bull;</span>
+              <span class="quick-outlet-inactive has-off">4 OFF</span>
+            </div>
+          </button>
+          <button type="button" class="btn-quick-outlet-pill" onclick="handleOutletChange('3')" title="Beralih langsung ke Golden Wok Chinese Food - Northwest Pakuwon">
+            <div class="quick-outlet-pill-top">
+              <span class="quick-outlet-dot" style="background-color: #EAB308;"></span>
+              <span class="quick-outlet-name">Golden Wok Chinese Food - Northwest Pakuwon</span>
+            </div>
+            <div class="quick-outlet-stats-row">
+              <span class="quick-outlet-total">67 Menu</span>
+              <span class="quick-outlet-stat-dot">&bull;</span>
+              <span class="quick-outlet-active">66 ON</span>
+              <span class="quick-outlet-stat-dot">&bull;</span>
+              <span class="quick-outlet-inactive has-off">1 OFF</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Status Operasional (3-Card KPI Strip) -->
+    <div class="kpi-status-strip">
+      <div class="kpi-stat-card" id="statPillAll" onclick="filterByStatusSummary('ALL')" role="button" tabindex="0" title="Tampilkan semua">
+        <div class="kpi-card-info">
+          <span class="kpi-card-title" id="kpiTitleAll">Semua Menu</span>
+          <span class="kpi-card-number" id="labelTotal">0</span>
+        </div>
+        <div class="kpi-card-icon kpi-icon-all" id="kpiIconAll">
+          <i class="bi bi-grid-fill"></i>
+        </div>
+      </div>
+
+      <div class="kpi-stat-card" id="statPillOn" onclick="filterByStatusSummary('ON')" role="button" tabindex="0" title="Filter aktif (nyala)">
+        <div class="kpi-card-info">
+          <span class="kpi-card-title" id="kpiTitleActive">Menu ON</span>
+          <span class="kpi-card-number text-success" id="labelActive">0</span>
+        </div>
+        <div class="kpi-card-icon kpi-icon-on">
+          <i class="bi bi-check-circle-fill"></i>
+        </div>
+      </div>
+
+      <div class="kpi-stat-card" id="statPillOff" onclick="filterByStatusSummary('OFF')" role="button" tabindex="0" title="Filter mati">
+        <div class="kpi-card-info">
+          <span class="kpi-card-title" id="kpiTitleOff">Menu OFF</span>
+          <span class="kpi-card-number text-danger" id="labelOff">0</span>
+        </div>
+        <div class="kpi-card-icon kpi-icon-off">
+          <i class="bi bi-x-circle-fill"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Pemilih Aplikator: Bawahnya bisa memilih Aplikator Shopee, grab, go (Dinamis Sesuai Outlet) -->
+    <div class="platform-pills-wrap" id="platformPillsWrap">
+      <div class="platform-chip active-all" id="pillAll" onclick="setPlatformFilter('all', this)">
+        <span>Semua Aplikator</span>
+        <span class="chip-badge" id="countPillAll">--</span>
+      </div>
+    </div>
+
+    <!-- 4. Pemilih Menu/Modifier: Kemudian baru memilih Menu/Modifier -->
+    <div class="segmented-control">
+      <button type="button" class="segmented-btn active" id="tabBtnMenu" onclick="switchMainTab('menu')">
+        <i class="bi bi-grid-fill"></i> Menu
+      </button>
+      <button type="button" class="segmented-btn" id="tabBtnModifier" onclick="switchMainTab('modifier')">
+        <i class="bi bi-layers-fill"></i> Variasi
+      </button>
+    </div>
+
+    <!-- Action Toolbar: Tambah Grup (di bagian kanan diatas searchbar) -->
+    <div id="groupActionToolbar" class="d-flex align-items-center justify-content-end mt-1 mb-3">
+      <button type="button"
+        class="btn btn-sm btn-danger fw-bold px-3 shadow-sm d-inline-flex align-items-center gap-2"
+        style="font-size: 12.5px; border-radius: 8px; padding-top: 7px; padding-bottom: 7px;" onclick="openCreateGroupModal()">
+        <i class="bi bi-plus-circle"></i> Tambah Grup
+      </button>
+    </div>
+
+    <!-- 5. Searchbar: Kemudian baru searchbar -->
+    <div class="search-box-wrap mb-3">
+      <i class="bi bi-search"></i>
+      <input type="text" id="menuSearchInput" class="search-input" placeholder="Cari nama menu..."
+        oninput="handleSearchInput(this.value)">
+    </div>
+
+    <!-- Items List Container -->
+    <div id="itemListContainer">
+      <div class="text-center py-5">
+        <div class="spinner-border spinner-border-sm text-danger" role="status"></div>
+        <div class="text-muted small mt-2">Memuat daftar monitoring...</div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- Modal Ubah Status Menu (ON / OFF) -->
+  <div class="modal fade" id="modalChangeStatus" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 18px; overflow: hidden;">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold" id="changeStatusModalTitle">
+            <i class="bi bi-toggles text-primary me-2"></i> Ubah Status Menu
+          </h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <div class="small text-muted">Menu &amp; Aplikator</div>
+            <div class="fw-bold fs-6 text-dark" id="changeStatusMenuName">-</div>
+            <div class="small text-muted" id="changeStatusPlatformText">Semua Aplikator OFD</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted">PILIH STATUS MENU</label>
+            <div class="d-flex flex-column gap-2">
+              <!-- Pilihan ON -->
+              <label
+                class="border rounded-3 p-3 d-flex align-items-center justify-content-between cursor-pointer hover-bg-light"
+                for="statusChoiceON">
+                <div class="d-flex align-items-center gap-3">
+                  <input class="form-check-input mt-0" type="radio" name="menuStatusChoice" id="statusChoiceON"
+                    value="ON" onchange="handleStatusRadioChange('ON')">
+                  <div>
+                    <div class="fw-bold small text-success"><i class="bi bi-check-circle-fill me-1"></i> ON (Aktif)
+                    </div>
+                    <div class="text-muted" style="font-size: 11px;">Menu langsung aktif dan dapat dipesan pelanggan di
+                      aplikasi.</div>
+                  </div>
+                </div>
+                <span class="status-badge-pill status-ON">ON</span>
+              </label>
+
+              <!-- Pilihan OFF -->
+              <label
+                class="border rounded-3 p-3 d-flex align-items-center justify-content-between cursor-pointer hover-bg-light"
+                for="statusChoiceOFF">
+                <div class="d-flex align-items-center gap-3">
+                  <input class="form-check-input mt-0" type="radio" name="menuStatusChoice" id="statusChoiceOFF"
+                    value="OFF" onchange="handleStatusRadioChange('OFF')">
+                  <div>
+                    <div class="fw-bold small text-danger"><i class="bi bi-x-circle-fill me-1"></i> OFF (Nonaktif)</div>
+                    <div class="text-muted" style="font-size: 11px;">Matikan menu sementara (stok habis / dapur
+                      overload).</div>
+                  </div>
+                </div>
+                <span class="status-badge-pill status-OFF">OFF</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Detail Keterangan / Alasan -->
+          <div id="wrapStatusReasonInput" class="mb-2">
+            <label class="form-label small fw-bold text-muted" id="labelStatusReason">Alasan Penonaktifan /
+              Catatan</label>
+            <input type="text" id="inputStatusReason" class="form-control form-control-sm"
+              value="Bahan baku / stok habis">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-light fw-bold" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-sm btn-primary fw-bold px-3 shadow-sm"
+            onclick="submitStatusChangeFromModal()">
+            Simpan Perubahan Status
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Aksi Massal (Bulk Action) -->
+  <div class="modal fade" id="bulkModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold">Aksi Massal ON / OFF Menu</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-3">
+            Pilih tindakan serentak untuk seluruh menu pada outlet <strong id="bulkOutletName">Sambikerep</strong>.
+          </p>
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Tindakan</label>
+            <select id="bulkTargetAction" class="form-select form-select-sm">
+              <option value="ON">🟢 Aktifkan Semua Menu (Nyalakan)</option>
+              <option value="OFF">🔴 Nonaktifkan Semua Menu (Matikan Sementara)</option>
+            </select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label small fw-bold">Alasan Tindakan Massal</label>
+            <input type="text" id="bulkReasonText" class="form-control form-control-sm" value="Aksi massal oleh Owner">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-light fw-bold" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-sm btn-primary fw-bold px-3" onclick="submitBulkAction()">
+            Jalankan Aksi Massal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Ketidaksinkronan Menu (PRD Seksi 6: Detail Menu) -->
+  <div class="modal fade" id="modalDiscrepancyDetail" tabindex="-1" aria-labelledby="modalDiscrepancyTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold" id="modalDiscrepancyTitle">
+            <i class="bi bi-shuffle text-danger me-2"></i> Analisis Detail Ketidaksinkronan Menu
+          </h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-3" id="discrepancyModalBody">
+          <!-- Populated dynamically via openDiscrepancyDetail -->
+        </div>
+        <div class="modal-footer d-flex justify-content-between align-items-center">
+          <div class="small text-muted" id="modalSyncTimestamp">
+            <i class="bi bi-clock-history me-1"></i> Sinkronisasi terakhir: -
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-light fw-bold px-3" data-bs-dismiss="modal">Tutup</button>
+            <button type="button" class="btn btn-sm btn-danger fw-bold px-3" id="btnToggleReviewed"
+              onclick="toggleReviewedStatus()">
+              <i class="bi bi-check2-circle me-1"></i> Tandai Sudah Diperiksa
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Gabungkan Menu ke Grup (Manual Grouping) -->
+  <div class="modal fade" id="modalCreateGroup" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 540px;">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 18px; overflow: hidden;">
+        <div class="modal-header border-0 pb-1 pt-4 px-4 align-items-start">
+          <div class="d-flex align-items-center gap-3">
+            <div
+              style="width: 44px; height: 44px; border-radius: 12px; background: #FEE2E2; color: #DC2626; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">
+              <i class="bi bi-collection-fill"></i>
+            </div>
+            <div>
+              <h5 id="modalCreateGroupTitle" class="fw-bold text-dark mb-0" style="font-size: 17px; letter-spacing: -0.2px;">Buat Grup Menu</h5>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+            style="font-size: 11px; margin-top: 2px;"></button>
+        </div>
+
+        <div class="modal-body px-4 pt-3 pb-2">
+          <!-- Outlet Selector Row -->
+          <div class="mb-3" id="modalGroupOutletRow">
+            <label class="form-label small fw-bold text-dark mb-1">Outlet</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0 text-muted"
+                style="border-radius: 10px 0 0 10px; border-color: #CBD5E1;">
+                <i class="bi bi-geo-alt-fill text-danger"></i>
+              </span>
+              <select id="modalGroupOutletChoice" class="form-select border-start-0 ps-1"
+                style="border-radius: 0 10px 10px 0; font-size: 13.5px; height: 42px; border-color: #CBD5E1;"
+                onchange="handleModalOutletChange(this.value)">
+                <option value="">Pilih Outlet...</option>
+                <option value="1">Penyetan Uwenak - Sambikerep</option>
+                <option value="2">Penyetan Uwenak - Gwalk Citraland</option>
+                <option value="3">Golden Wok Chinese Food - Northwest Pakuwon</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Segmented Control Switcher -->
+          <div class="group-segmented-control mb-3">
+            <button type="button" class="group-segment-btn active" id="segBtnNewGroup"
+              onclick="setGroupTargetMode('new')">
+              <i class="bi bi-plus-circle-fill text-danger"></i>
+              <span>Buat Grup Baru</span>
+            </button>
+            <button type="button" class="group-segment-btn" id="segBtnExistingGroup"
+              onclick="setGroupTargetMode('existing')">
+              <i class="bi bi-folder-symlink-fill text-primary"></i>
+              <span>Gabung Ke Grup Yang Sudah Ada</span>
+            </button>
+          </div>
+          <input type="hidden" id="groupTargetModeVal" value="new">
+
+          <!-- Panel 1: Buat Grup Baru -->
+          <div id="newGroupInputWrap" class="mb-3">
+            <label class="form-label small fw-bold text-dark mb-1">Nama Grup Baru</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0 text-muted"
+                style="border-radius: 10px 0 0 10px; border-color: #CBD5E1;">
+                <i class="bi bi-tag-fill text-danger"></i>
+              </span>
+              <input type="text" id="inputNewGroupName" class="form-control border-start-0 ps-1"
+                placeholder="Contoh: Grup Rice Bowl, Grup Paket Rendang..."
+                oninput="updateCreateGroupModalState()"
+                style="border-radius: 0 10px 10px 0; font-size: 13.5px; height: 42px; border-color: #CBD5E1;">
+            </div>
+          </div>
+
+          <!-- Panel 2: Gabung Grup Tersedia -->
+          <div id="existingGroupSelectWrap" class="mb-3" style="display: none;">
+            <label class="form-label small fw-bold text-dark mb-1">Pilih Grup Tujuan</label>
+            <div class="position-relative">
+              <div class="input-group">
+                <span class="input-group-text bg-white border-end-0 text-muted"
+                  style="border-radius: 10px 0 0 10px; border-color: #CBD5E1;">
+                  <i class="bi bi-folder2-open text-primary"></i>
+                </span>
+                <input type="text" id="inputSearchExistingGroup" class="form-control border-start-0 border-end-0 ps-1"
+                  placeholder="Ketik untuk mencari grup..."
+                  style="font-size: 13.5px; height: 42px; border-color: #CBD5E1;"
+                  autocomplete="off"
+                  onfocus="this.select(); openExistingGroupDropdown(true);"
+                  onclick="this.select(); openExistingGroupDropdown(true);"
+                  oninput="filterExistingGroupsDropdown(this.value)"
+                  onkeydown="handleExistingGroupInputKeydown(event)">
+                <span class="input-group-text bg-white border-start-0 border-end-0 text-muted px-2"
+                  id="btnClearExistingGroupSearch"
+                  style="border-color: #CBD5E1; cursor: pointer; display: none;"
+                  onclick="clearExistingGroupSearch(event)" title="Hapus teks">
+                  <i class="bi bi-x-circle text-muted" style="font-size: 14px;"></i>
+                </span>
+                <span class="input-group-text bg-white border-start-0 text-muted"
+                  id="btnToggleExistingGroupDropdown"
+                  style="border-radius: 0 10px 10px 0; border-color: #CBD5E1; cursor: pointer;"
+                  onclick="toggleExistingGroupDropdown()">
+                  <i class="bi bi-chevron-down" id="iconExistingGroupDropdown"></i>
+                </span>
+              </div>
+              <input type="hidden" id="selectExistingGroup" value="">
+
+              <!-- Custom Searchable Combobox Dropdown -->
+              <div id="dropdownExistingGroupMenu" class="shadow border"
+                style="display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 1060; max-height: 220px; overflow-y: auto; background: #ffffff; border-radius: 10px; border: 1.5px solid #CBD5E1 !important; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+            <div class="form-text text-muted small mt-1" style="font-size: 11px;">
+              Ketik nama grup di atas untuk menyaring pilihan secara otomatis.
+            </div>
+          </div>
+
+          <!-- Menu Selector Section -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <label id="modalSelectItemLabel" class="form-label small fw-bold text-dark mb-0"
+                  style="font-size: 12.5px; letter-spacing: 0.2px;">
+                  Pilih Menu
+                </label>
+                <span class="badge rounded-pill" id="modalSelectedBadge"
+                  style="background: #FEE2E2; color: #DC2626; font-size: 11px; font-weight: 700; padding: 3px 8px;">
+                  <span id="modalSelectedCount">0</span> <span id="modalSelectedItemUnit">Menu</span> Dipilih
+                </span>
+              </div>
+              <div class="d-flex align-items-center gap-2" style="font-size: 12px;">
+                <button type="button" id="btnModalSelectAllMenus" class="btn btn-link p-0 text-decoration-none fw-semibold text-danger"
+                  style="font-size: 12px;" onclick="selectAllModalMenus(true)">
+                  Pilih Semua
+                </button>
+                <span class="text-muted" style="font-size: 10px;">•</span>
+                <button type="button" id="btnModalClearMenus" class="btn btn-link p-0 text-decoration-none fw-semibold text-secondary"
+                  style="font-size: 12px;" onclick="selectAllModalMenus(false)">
+                  Hapus Pilihan
+                </button>
+              </div>
+            </div>
+
+            <!-- Search box -->
+            <div class="position-relative mb-2">
+              <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"
+                style="font-size: 13px;"></i>
+              <input type="text" id="modalMenuSearchInput" class="form-control ps-5 pe-3"
+                placeholder="Cari nama menu..." oninput="filterModalMenuList(this.value)"
+                style="border-radius: 10px; height: 38px; font-size: 13px; background: #F8FAFC; border: 1.5px solid #E2E8F0;">
+            </div>
+
+            <!-- List of items with custom tactile cards -->
+            <div id="modalSelectedMenusList" class="custom-modal-menu-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer border-0 pt-0 px-4 pb-4 d-flex justify-content-end align-items-center gap-2">
+          <div id="modalCreateGroupStepHint" class="text-muted me-auto" style="font-size: 11.5px;"></div>
+          <button type="button" class="btn btn-light fw-bold text-secondary px-4 py-2" data-bs-dismiss="modal"
+            style="border-radius: 10px; font-size: 13px; border: 1px solid #E2E8F0;">
+            Batal
+          </button>
+          <button type="button" id="btnSubmitCreateGroup"
+            class="btn btn-danger fw-bold px-4 py-2 shadow-sm d-inline-flex align-items-center gap-2"
+            onclick="submitCreateOrAddToGroup()" disabled
+            style="border-radius: 10px; font-size: 13px; background: #DC2626; border: none;">
+            <i class="bi bi-check2-circle" style="font-size: 16px;"></i> Simpan Grup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Nama Grup Manual -->
+  <div class="modal fade" id="modalManageGroup" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 460px;">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 16px; overflow: hidden;">
+        <div class="modal-header py-3 px-4 d-flex justify-content-between align-items-center border-bottom">
+          <h6 class="modal-title fw-bold text-dark mb-0" id="manageGroupModalTitle" style="font-size: 15px;">
+            <i class="bi bi-pencil-square text-danger me-2"></i> Edit Nama Grup
+          </h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="text-muted mb-2" style="font-size: 11.5px;">
+            <i class="bi bi-geo-alt-fill text-danger me-1"></i>Outlet: <strong id="manageGroupOutletText"
+              class="text-dark">Sambikerep</strong> &bull; Dibuat: <span id="manageGroupCreatedAt">-</span>
+          </div>
+          <label class="form-label"
+            style="font-size: 12px; font-weight: 700; color: #475569; letter-spacing: 0.2px;">Nama
+            Grup</label>
+          <input type="text" id="inputEditGroupName" class="form-control"
+            style="font-weight: 600; font-size: 13.5px; border-radius: 8px; border-color: #CBD5E1; height: 42px;"
+            placeholder="Nama grup..." onkeydown="if(event.key==='Enter') saveGroupNameChange()">
+        </div>
+        <div class="modal-footer py-3 px-4 bg-light border-top d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-sm btn-light border fw-bold text-secondary px-3 py-2"
+            style="border-radius: 8px; font-size: 12px;" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-sm btn-danger fw-bold px-3 py-2 shadow-sm d-inline-flex align-items-center gap-1"
+            style="border-radius: 8px; font-size: 12px;" onclick="saveGroupNameChange()">
+            <i class="bi bi-check2"></i> Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Daftar Semua Grup Aktif di Outlet -->
+  <div class="modal fade" id="modalAllGroupsList" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 18px; overflow: hidden;">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold">
+            <i class="bi bi-folder2-open text-primary me-2"></i> Grup Menu Manual
+          </h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="small text-muted mb-3">
+            Grup menu yang telah digabungkan secara manual oleh owner untuk outlet <strong
+              id="allGroupsOutletName">Sambikerep</strong>:
+          </div>
+          <div id="allGroupsContainerList">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+        <div class="modal-footer d-flex justify-content-between">
+          <button type="button" class="btn btn-sm btn-light fw-bold" data-bs-dismiss="modal">Tutup</button>
+          <button type="button" class="btn btn-sm btn-danger fw-bold"
+            onclick="bsAllGroupsModal.hide(); openCreateGroupModal();">
+            <i class="bi bi-plus-circle me-1"></i> + Tambah Grup Baru
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  
+
+
+
+  <!-- In-App System Toast Container (No Browser Alert) -->
+  <div id="systemToastContainer" class="system-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- In-App Confirmation Modal (Replacing window.confirm) -->
+  <div class="modal fade" id="modalSystemConfirm" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm" style="max-width: 340px;">
+      <div class="modal-content border-0 shadow" style="border-radius: 16px;">
+        <div class="modal-body p-4 text-center">
+          <div id="confirmIconWrap" class="mb-3">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle"
+              style="width: 52px; height: 52px; font-size: 24px; background-color: #FEF2F2; color: #EF4444;">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+            </div>
+          </div>
+          <h6 class="fw-bold mb-2 text-dark" id="confirmModalTitle" style="font-size: 15px;">Konfirmasi Tindakan</h6>
+          <p class="text-muted small mb-4" id="confirmModalMessage" style="font-size: 12.5px; line-height: 1.5;">
+            Apakah Anda yakin ingin melanjutkan tindakan ini?
+          </p>
+          <div class="d-flex gap-2 justify-content-center">
+            <button type="button" class="btn btn-sm btn-light border fw-bold px-3 py-2 flex-grow-1"
+              data-bs-dismiss="modal" style="border-radius: 8px;">
+              Batal
+            </button>
+            <button type="button" class="btn btn-sm btn-danger fw-bold px-3 py-2 flex-grow-1" id="btnConfirmAction"
+              style="border-radius: 8px;">
+              Ya, Lanjutkan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Menu ke Grup -->
+  <div class="modal fade" id="modalAddMenuToGroup" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 520px;">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 16px; overflow: hidden;">
+        <div class="modal-header py-3 px-4 border-bottom">
+          <h6 class="modal-title fw-bold text-dark mb-0" style="font-size: 15px;">
+            <i class="bi bi-collection-fill text-danger me-2"></i> Tambah <span id="addMenuToGroupTitleEntity">Menu</span> ke Grup
+          </h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="addMenuToGroupInfo" class="mb-3 small text-muted"></div>
+          <div id="addMenuToGroupList" style="max-height: 320px; overflow-y: auto;"></div>
+          <div id="addMenuToGroupError" class="alert alert-danger py-2 px-3 small d-none mt-2 mb-0"></div>
+        </div>
+        <div class="modal-footer py-3 px-4 bg-light border-top d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-sm btn-light border fw-bold text-secondary px-3 py-2" data-bs-dismiss="modal" style="border-radius: 8px; font-size: 12px;">Batal</button>
+          <button type="button" class="btn btn-sm btn-danger fw-bold px-3 py-2 shadow-sm d-inline-flex align-items-center gap-1" onclick="submitAddMenuToGroup()" style="border-radius: 8px; font-size: 12px;">
+            <i class="bi bi-plus-circle"></i> Tambahkan ke Grup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- FoodMaster Menu Monitoring Logic -->
+  <script src="assets/js/menu-monitoring.js?v=20261125_05"></script>
+</body>
+
+</html>

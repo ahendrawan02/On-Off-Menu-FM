@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodMaster - Staff Management & Wewenang</title>
+  
+  <!-- Bootstrap 5 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    .staff-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      transition: all 0.2s ease;
+    }
+    .staff-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .staff-card.is-revoked {
+      background: #FAFAFA;
+      border-left: 4px solid #EF4444;
+      opacity: 0.88;
+    }
+    .staff-card.is-active {
+      border-left: 4px solid #22C55E;
+    }
+    .staff-avatar-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #EFF6FF;
+      color: #2563EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .staff-avatar-box.owner {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+    .staff-avatar-box.manager {
+      background: #F3E8FF;
+      color: #7E22CE;
+    }
+    .staff-avatar-box.revoked {
+      background: #F1F5F9;
+      color: #94A3B8;
+    }
+    .staff-toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1060;
+    }
+    .staff-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top App Navigation (Identik dengan Gambar Acuan) -->
+  <nav class="app-navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span>FoodMaster</span>
+        <span class="brand-dot"></span>
+      </a>
+
+      <div class="nav-tabs-group">
+        <a href="index.html" class="nav-pill-link"><i class="bi bi-toggle2-on"></i> Menu &amp; Modifier</a>
+      </div>
+
+      <!-- Profile Dropdown Menu (Audit Log, Staff & Settings berada di dalam Profile) -->
+      <div class="dropdown">
+        <button class="profile-dropdown-btn dropdown-toggle" type="button" id="userProfileDropdown"
+          data-bs-toggle="dropdown" aria-expanded="false" title="Menu Profil & Akses Cepat">
+          <i class="bi bi-person-circle text-danger" style="font-size: 19px;"></i>
+          <span class="d-none d-sm-inline fw-semibold text-dark" style="font-size: 13.5px; letter-spacing: -0.2px;">Rian Pratama</span>
+          <span class="profile-role-badge d-none d-md-inline">Owner</span>
+          <i class="bi bi-caret-down-fill text-secondary ms-0.5" style="font-size: 10px; color: #334155;"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end profile-dropdown-menu shadow-sm"
+          aria-labelledby="userProfileDropdown">
+          <li class="dropdown-header-user">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-person-circle text-danger fs-5"></i>
+              <div>
+                <div class="fw-bold text-dark" style="font-size: 13px;">Rian Pratama</div>
+                <div class="text-muted" style="font-size: 11px;">Owner &bull; Waroenk Uwenak</div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <a class="dropdown-item" href="audit-log.html">
+              <i class="bi bi-journal-text text-danger fs-6"></i>
+              <div class="d-flex flex-column">
+                <span class="fw-semibold">Audit Log</span>
+                <small class="text-muted" style="font-size: 10.5px;">Riwayat aktivitas &amp; perubahan stok</small>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item active" href="staff-management.html">
+              <i class="bi bi-people text-danger fs-6"></i>
+              <div class="d-flex flex-column">
+                <span class="fw-semibold">Staff (Wewenang &amp; Tim)</span>
+                <small class="text-muted" style="font-size: 10.5px;">Kelola hak akses &amp; wewenang kasir</small>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="settings.html">
+              <i class="bi bi-gear text-secondary fs-6"></i>
+              <div class="d-flex flex-column">
+                <span class="fw-semibold">Settings (Pengaturan)</span>
+                <small class="text-muted" style="font-size: 10.5px;">Notifikasi WhatsApp &amp; integrasi OFD</small>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Centered App Container (Max Width 680px) -->
+  <div class="app-frame-container">
+
+    <!-- 1. Pemilih Lokasi Outlet & Info Nama Outlet: Terintegrasi dengan LocalStorage -->
+    <div class="outlet-picker-card mb-3">
+      <!-- Baris Atas: Nama Outlet -->
+      <div class="outlet-picker-row pb-2 border-bottom">
+        <div class="outlet-picker-left">
+          <i class="bi bi-shop text-danger"></i>
+          <span class="outlet-picker-label">Nama Outlet:</span>
+        </div>
+        <div class="outlet-name-text">
+          Waroenk Uwenak
+        </div>
+      </div>
+
+      <!-- Baris Bawah: Lokasi Outlet -->
+      <div class="outlet-picker-row">
+        <div class="outlet-picker-left">
+          <i class="bi bi-geo-alt-fill text-danger"></i>
+          <span class="outlet-picker-label">Lokasi Outlet:</span>
+        </div>
+        <div class="outlet-picker-right">
+          <select id="outletSelector" class="outlet-select-input" onchange="handleOutletChange(this.value)">
+            <option value="all">Semua Outlet</option>
+            <option value="Sambikerep">Sambikerep</option>
+            <option value="Gwalk">Gwalk</option>
+            <option value="Northwest">Northwest</option>
+          </select>
+          <i class="bi bi-chevron-down outlet-picker-arrow"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Header Operational Summary Card -->
+    <div class="operational-card mb-3">
+      <div class="op-header-row">
+        <div class="op-counts-text">
+          <span class="fw-bold text-dark">Total Staf:</span> <span id="staffCountTotal">0 Staf</span> &bull; 
+          <span class="text-success" id="staffCountActive">0 Aktif</span> &bull;
+          <span class="text-danger" id="staffCountRevoked">0 Dicabut</span>
+        </div>
+        <div class="live-status-pill">
+          <span class="live-status-dot"></span>
+          <span>Wewenang tersinkron</span>
+        </div>
+      </div>
+
+      <div class="op-progress-track">
+        <div class="op-progress-bar" id="staffProgressBar" style="width: 100%;"></div>
+      </div>
+
+      <div class="op-sub-row">
+        <span id="staffActivePercentText">100% akun aktif</span>
+        <span>Akses dibatasi per cabang restoran</span>
+      </div>
+    </div>
+
+    <!-- Action Toolbar (Menggantikan Sticky Bottom Bar) -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+      <div class="fw-bold text-dark d-flex align-items-center gap-1.5" style="font-size: 13px;">
+        <i class="bi bi-people-fill text-danger"></i> Daftar Tim & Wewenang
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold py-1.5 px-3 bg-white shadow-sm"
+          style="font-size: 12px; border-radius: 8px;" onclick="refreshStaffData()">
+          <i class="bi bi-arrow-clockwise me-1"></i> Perbarui Staf
+        </button>
+        <button type="button" class="btn btn-sm btn-danger fw-bold py-1.5 px-3 shadow-sm"
+          style="font-size: 12px; border-radius: 8px;" onclick="openAddStaffModal()">
+          <i class="bi bi-person-plus-fill me-1"></i> Tambah Anggota Staf
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Search Box Wrap -->
+    <div class="search-box-wrap mb-3">
+      <i class="bi bi-search"></i>
+      <input type="text" id="staffSearchInput" class="search-input" placeholder="Cari nama staf, nomor HP, atau wewenang..." oninput="handleSearch(this.value)">
+      <button type="button" class="btn btn-sm btn-link text-muted p-0 me-2" id="btnClearSearch" style="display: none;" onclick="clearSearch()">
+        <i class="bi bi-x-circle-fill"></i>
+      </button>
+    </div>
+
+    <!-- 4. Filter Chips Row -->
+    <div class="filter-chips-row mb-3">
+      <button type="button" class="status-filter-chip active-red" id="chipStaffAll" onclick="setRoleFilter('all', this)">
+        Semua Staf (<span id="chipAllStaffCount">0</span>)
+      </button>
+      <button type="button" class="status-filter-chip" onclick="setRoleFilter('Owner', this)">
+        <i class="bi bi-shield-lock-fill text-danger"></i> Owner
+      </button>
+      <button type="button" class="status-filter-chip" onclick="setRoleFilter('Manager', this)">
+        <i class="bi bi-briefcase-fill text-purple" style="color: #7E22CE;"></i> Manager
+      </button>
+      <button type="button" class="status-filter-chip" onclick="setRoleFilter('Supervisor', this)">
+        <i class="bi bi-person-badge-fill text-primary"></i> Supervisor
+      </button>
+      <button type="button" class="status-filter-chip" onclick="setRoleFilter('Cashier', this)">
+        <i class="bi bi-receipt text-warning"></i> Kasir / Staf
+      </button>
+    </div>
+
+    <!-- 5. Staff Items List Container -->
+    <div id="staffContainer">
+      <div class="text-center py-5 bg-white rounded-3 border">
+        <div class="spinner-border spinner-border-sm text-danger" role="status"></div>
+        <div class="text-muted small mt-2">Memuat daftar staf dari server...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modal Tambah Anggota Staf -->
+  <div class="modal fade" id="modalAddStaff" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 520px;">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 18px; overflow: hidden;">
+        <div class="modal-header d-flex justify-content-between align-items-center">
+          <h6 class="modal-title fw-bold">
+            <i class="bi bi-person-plus-fill text-danger me-2"></i> Tambah Anggota Staf Baru
+          </h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="formAddStaff" onsubmit="submitAddStaff(event)">
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Nama Lengkap Staf</label>
+              <input type="text" id="inputStaffName" class="form-control form-control-sm" placeholder="Contoh: Dimas Anggara" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Peran / Jabatan</label>
+              <select id="selectStaffRole" class="form-select form-select-sm" required>
+                <option value="Store Manager">Store Manager</option>
+                <option value="Supervisor">Supervisor Resto</option>
+                <option value="Cashier" selected>Kasir / Staf Resto</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Nomor WhatsApp</label>
+              <div class="input-group input-group-sm">
+                <span class="input-group-text"><i class="bi bi-whatsapp text-success"></i></span>
+                <input type="tel" id="inputStaffPhone" class="form-control form-control-sm" placeholder="+6281234567890" required>
+              </div>
+              <div class="form-text" style="font-size: 11px;">Nomor ini digunakan untuk pengiriman notifikasi darurat dan reminder.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold">Tugaskan di Cabang (Outlet)</label>
+              <div class="border rounded-3 p-2.5 bg-light">
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input check-outlet-assign" type="checkbox" id="checkOutlet1" value="1" checked>
+                  <label class="form-check-label small" for="checkOutlet1">Sambikerep</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input check-outlet-assign" type="checkbox" id="checkOutlet2" value="2">
+                  <label class="form-check-label small" for="checkOutlet2">Gwalk</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input check-outlet-assign" type="checkbox" id="checkOutlet3" value="3">
+                  <label class="form-check-label small" for="checkOutlet3">Northwest</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <button type="button" class="btn btn-sm btn-light border px-3" data-bs-dismiss="modal">Batal</button>
+              <button type="submit" class="btn btn-sm btn-danger fw-bold px-4">
+                <i class="bi bi-check-lg me-1"></i> Simpan Staf
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Floating Toast -->
+  <div id="staffToast" class="staff-toast">
+    <i class="bi bi-check-circle-fill text-success" id="toastIcon"></i>
+    <span id="toastMessage">Pemberitahuan</span>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    let staffMembers = [];
+    const storedOutletName = localStorage.getItem('foodmaster_selected_outlet_name');
+    let selectedOutlet = storedOutletName || 'Sambikerep';
+    let searchQuery = '';
+    let activeRoleFilter = 'all';
+    let expandedStaffMap = { 1: true };
+    let bsAddStaffModal = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      bsAddStaffModal = new bootstrap.Modal(document.getElementById('modalAddStaff'));
+      
+      const selector = document.getElementById('outletSelector');
+      if (selector) {
+        selector.value = selectedOutlet;
+      }
+
+      fetchStaff();
+    });
+
+    async function fetchStaff() {
+      try {
+        const res = await fetch('/api/staff');
+        if (res.ok) {
+          const data = await res.json();
+          staffMembers = data.staff || [];
+        } else {
+          throw new Error('API failed');
+        }
+      } catch (err) {
+        console.warn('Fallback:', err);
+      }
+      renderStaffDashboard();
+    }
+
+    function handleOutletChange(val) {
+      selectedOutlet = val;
+      const outletIdMap = { 'all': 0, 'Sambikerep': 1, 'Gwalk': 2, 'Northwest': 3 };
+      localStorage.setItem('foodmaster_selected_outlet_name', val);
+      localStorage.setItem('foodmaster_selected_outlet_id', String(outletIdMap[val] ?? 1));
+      renderStaffDashboard();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('btnClearSearch').style.display = searchQuery ? 'inline-block' : 'none';
+      renderStaffDashboard();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('staffSearchInput');
+      if (input) input.value = '';
+      searchQuery = '';
+      document.getElementById('btnClearSearch').style.display = 'none';
+      renderStaffDashboard();
+    }
+
+    function setRoleFilter(role, el) {
+      activeRoleFilter = role;
+      document.querySelectorAll('.filter-chips-row .status-filter-chip').forEach(c => {
+        c.className = 'status-filter-chip';
+      });
+      el.classList.add(role === 'all' ? 'active-red' : 'active-gray');
+      renderStaffDashboard();
+    }
+
+    function toggleStaffExpand(id) {
+      expandedStaffMap[id] = !expandedStaffMap[id];
+      renderStaffListOnly();
+    }
+
+    function getFilteredStaff() {
+      return staffMembers.filter(stf => {
+        // Outlet filter
+        if (selectedOutlet !== 'all') {
+          const names = (stf.outlet_names || '').toLowerCase();
+          if (!names.includes(selectedOutlet.toLowerCase())) return false;
+        }
+
+        // Role filter
+        if (activeRoleFilter !== 'all') {
+          if (!stf.role.toLowerCase().includes(activeRoleFilter.toLowerCase())) return false;
+        }
+
+        // Search query
+        if (searchQuery) {
+          const matchName = stf.name && stf.name.toLowerCase().includes(searchQuery);
+          const matchPhone = stf.phone && stf.phone.includes(searchQuery);
+          const matchRole = stf.role && stf.role.toLowerCase().includes(searchQuery);
+          const matchOutlets = stf.outlet_names && stf.outlet_names.toLowerCase().includes(searchQuery);
+          if (!matchName && !matchPhone && !matchRole && !matchOutlets) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function renderStaffDashboard() {
+      const filtered = getFilteredStaff();
+      let countActive = 0, countRevoked = 0;
+
+      filtered.forEach(s => {
+        if (s.status === 'active' || s.status === 'Aktif') countActive++;
+        else countRevoked++;
+      });
+
+      document.getElementById('staffCountTotal').innerText = `${filtered.length} Staf`;
+      document.getElementById('staffCountActive').innerText = `${countActive} Aktif`;
+      document.getElementById('staffCountRevoked').innerText = `${countRevoked} Dicabut`;
+      document.getElementById('chipAllStaffCount').innerText = filtered.length;
+
+      const pct = filtered.length > 0 ? Math.round((countActive / filtered.length) * 100) : 100;
+      const bar = document.getElementById('staffProgressBar');
+      if (bar) bar.style.width = `${pct}%`;
+      const pctText = document.getElementById('staffActivePercentText');
+      if (pctText) pctText.innerText = `${pct}% akun staf aktif`;
+
+      renderStaffListOnly();
+    }
+
+    function renderStaffListOnly() {
+      const container = document.getElementById('staffContainer');
+      const list = getFilteredStaff();
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-5 bg-white rounded-3 border">
+            <i class="bi bi-people text-muted fs-1"></i>
+            <div class="fw-bold mt-2" style="font-size: 14px;">Tidak Ada Anggota Staf</div>
+            <div class="text-muted small mt-1">Belum ada staf yang terdaftar sesuai kriteria pencarian atau cabang ini.</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(stf => {
+        const isOwner = stf.role.toLowerCase().includes('owner');
+        const isManager = stf.role.toLowerCase().includes('manager');
+        const isAktif = stf.status === 'active' || stf.status === 'Aktif';
+        const isExpanded = !!expandedStaffMap[stf.id];
+
+        let avatarClass = isOwner ? 'owner' : (isManager ? 'manager' : (isAktif ? '' : 'revoked'));
+        let initials = stf.name ? stf.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() : 'ST';
+
+        return `
+          <div class="staff-card ${isAktif ? 'is-active' : 'is-revoked'}">
+            <div class="d-flex align-items-start p-3 gap-3">
+              <!-- Avatar -->
+              <div class="staff-avatar-box ${avatarClass}">
+                ${initials}
+              </div>
+
+              <!-- Info Col -->
+              <div class="flex-grow-1 min-w-0">
+                <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                  <span class="fw-bold text-dark" style="font-size: 15px;">${stf.name}</span>
+                  <span class="badge ${isOwner ? 'bg-danger text-white' : (isManager ? 'bg-primary-subtle text-primary border border-primary-subtle' : 'bg-light text-secondary border')}" style="font-size: 11px;">
+                    ${stf.role}
+                  </span>
+                  <span class="badge ${isAktif ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-danger-subtle text-danger border border-danger-subtle'}" style="font-size: 10.5px;">
+                    ${isAktif ? 'Aktif' : 'Akses Dicabut'}
+                  </span>
+                </div>
+
+                <div class="text-muted small mb-1.5" style="font-size: 12px;">
+                  <i class="bi bi-telephone me-1"></i>${stf.phone || '-'} &bull; 
+                  <i class="bi bi-geo-alt-fill text-danger me-0.5"></i> ${stf.outlet_names || 'Semua Cabang'}
+                </div>
+
+                <div class="small text-secondary" style="font-size: 11.5px;">
+                  <i class="bi bi-whatsapp text-success me-1"></i> Menerima notifikasi darurat &amp; laporan audit
+                </div>
+              </div>
+
+              <!-- Action Col -->
+              <div class="d-flex flex-column align-items-end gap-1.5 flex-shrink-0">
+                ${!isOwner ? `
+                  <button type="button" class="btn btn-sm ${isAktif ? 'btn-outline-danger' : 'btn-outline-success'} fw-bold px-2.5 py-1" style="font-size: 11.5px; border-radius: 8px;" onclick="toggleStaffAccess(${stf.id}, '${stf.name.replace(/'/g, "\\'")}', ${isAktif})">
+                    ${isAktif ? '<i class="bi bi-x-circle me-1"></i>Cabut Akses' : '<i class="bi bi-check-circle me-1"></i>Pulihkan Akses'}
+                  </button>
+                ` : `
+                  <span class="badge bg-secondary-subtle text-secondary py-1 px-2.5" style="font-size: 11px;">Owner Penuh</span>
+                `}
+              </div>
+            </div>
+
+            <!-- Drawer Trigger -->
+            <div class="audit-expand-trigger" onclick="toggleStaffExpand(${stf.id})">
+              <span><i class="bi bi-person-check me-1.5 text-primary"></i> ${isExpanded ? 'Tutup Rincian Wewenang' : 'Lihat Wewenang Cabang &amp; Saluran'}</span>
+              <i class="bi ${isExpanded ? 'bi-chevron-up' : 'bi-chevron-down'}" style="font-size: 11px;"></i>
+            </div>
+
+            <!-- Drawer Content -->
+            ${isExpanded ? `
+              <div class="audit-drawer-content">
+                <div class="d-flex flex-column gap-2">
+                  ${(stf.assignments || []).map(asg => `
+                    <div class="border rounded-3 p-2 bg-light d-flex justify-content-between align-items-center flex-wrap gap-2">
+                      <div>
+                        <div class="fw-bold small text-dark"><i class="bi bi-shop text-danger me-1"></i>Cabang: ${asg.outlet_name}</div>
+                        <div class="text-muted" style="font-size: 11px;">Saluran Terhubung: ${asg.platforms || 'gofood, grabfood, shopeefood'}</div>
+                      </div>
+                      <div class="d-flex align-items-center gap-1.5">
+                        <span class="badge ${asg.can_toggle_menu ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-muted'} border" style="font-size: 10px;">
+                          ${asg.can_toggle_menu ? 'Kontrol Menu ON/OFF' : 'Tidak Ada Akses Menu'}
+                        </span>
+                        <span class="badge ${asg.can_toggle_modifier ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-muted'} border" style="font-size: 10px;">
+                          ${asg.can_toggle_modifier ? 'Kontrol Modifier' : 'Tanpa Modifier'}
+                        </span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function toggleStaffAccess(id, name, isAktif) {
+      const endpoint = isAktif ? `/api/staff/${id}/revoke` : `/api/staff/${id}/restore`;
+      try {
+        const res = await fetch(endpoint, { method: 'POST' });
+        if (res.ok) {
+          showToast(`Wewenang ${name} berhasil ${isAktif ? 'dicabut' : 'dipulihkan'}!`, 'success');
+          await fetchStaff();
+        } else {
+          showToast('Gagal mengubah wewenang staf.', 'warning');
+        }
+      } catch (err) {
+        showToast('Terjadi kesalahan jaringan.', 'warning');
+      }
+    }
+
+    function openAddStaffModal() {
+      if (bsAddStaffModal) bsAddStaffModal.show();
+    }
+
+    async function submitAddStaff(e) {
+      e.preventDefault();
+      const name = document.getElementById('inputStaffName').value.trim();
+      const role = document.getElementById('selectStaffRole').value;
+      const phone = document.getElementById('inputStaffPhone').value.trim();
+      const outletCheckboxes = document.querySelectorAll('.check-outlet-assign:checked');
+      const outletIds = Array.from(outletCheckboxes).map(c => parseInt(c.value));
+
+      if (!name || !phone) {
+        showToast('Harap lengkapi nama dan nomor WhatsApp.', 'warning');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/staff', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, role, phone, outlet_ids: outletIds })
+        });
+
+        if (res.ok) {
+          bsAddStaffModal.hide();
+          document.getElementById('formAddStaff').reset();
+          showToast(`Anggota staf "${name}" berhasil ditambahkan!`, 'success');
+          await fetchStaff();
+        } else {
+          showToast('Gagal menyimpan data staf.', 'warning');
+        }
+      } catch (err) {
+        showToast('Terjadi kesalahan jaringan.', 'warning');
+      }
+    }
+
+    async function refreshStaffData() {
+      await fetchStaff();
+      showToast('Daftar anggota staf berhasil diperbarui!', 'success');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'info') {
+      const toast = document.getElementById('staffToast');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.innerText = msg;
+      if (type === 'success') {
+        toastIcon.className = 'bi bi-check-circle-fill text-success';
+      } else if (type === 'warning') {
+        toastIcon.className = 'bi bi-exclamation-triangle-fill text-warning';
+      } else {
+        toastIcon.className = 'bi bi-info-circle-fill text-primary';
+      }
+
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+  </script>
+</body>
+</html>

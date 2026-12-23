@@ -1,0 +1,3083 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodMaster - Modifier & Variasi Monitoring</title>
+
+  <!-- Bootstrap 5 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --primary-red: #E2211C;
+      --primary-red-hover: #c91b16;
+      --red-light: #FFF1F0;
+      --red-border: #FECACA;
+      --green-main: #00B14F;
+      --green-light: #F0FDF4;
+      --green-border: #BBF7D0;
+      --orange-main: #CA8A04;
+      --orange-light: #FEFCE8;
+      --orange-border: #FDE047;
+      --amber-main: #D97706;
+      --amber-light: #FFFBEB;
+      --amber-border: #FDE68A;
+      --purple-main: #7E22CE;
+      --purple-light: #FAF5FF;
+      --purple-border: #E9D5FF;
+      --gray-50: #F8FAFC;
+      --gray-100: #F1F5F9;
+      --gray-200: #E2E8F0;
+      --gray-300: #CBD5E1;
+      --gray-400: #94A3B8;
+      --gray-500: #64748B;
+      --gray-700: #334155;
+      --gray-900: #0F172A;
+      --card-radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: #F8FAFC;
+      color: var(--gray-900);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Top App Navbar */
+    .app-navbar {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+      padding: 10px 0;
+    }
+
+    .navbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-red);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--primary-red);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .nav-tabs-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-pill-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-pill-link:hover {
+      color: var(--primary-red);
+      background-color: var(--red-light);
+    }
+
+    .nav-pill-link.active {
+      color: var(--primary-red);
+      background-color: var(--red-light);
+      font-weight: 700;
+    }
+
+    .outlet-selector-select {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-700);
+      background-color: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 4px 8px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* ========================================================
+       MODERN PROFILE PILL DROPDOWN (Matches Reference Design)
+       ======================================================== */
+    .profile-dropdown-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #FFFFFF !important;
+      border: 1.5px solid #E2E8F0 !important;
+      border-radius: 12px !important;
+      padding: 6px 14px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      font-family: var(--font-main) !important;
+      font-size: 13px !important;
+      color: #1E293B !important;
+      cursor: pointer !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      text-decoration: none !important;
+      outline: none !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+      line-height: 1.2 !important;
+    }
+
+    .profile-dropdown-btn:hover {
+      background-color: #F8FAFC !important;
+      border-color: #CBD5E1 !important;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+      transform: translateY(-1px);
+    }
+
+    .profile-dropdown-btn:focus,
+    .profile-dropdown-btn:active,
+    .profile-dropdown-btn.show {
+      background-color: #FFFFFF !important;
+      border-color: #E2211C !important;
+      box-shadow: 0 0 0 3px rgba(226, 33, 28, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+      outline: none !important;
+    }
+
+    /* Hide Bootstrap default pseudo ::after triangle so we control the caret cleanly */
+    .profile-dropdown-btn.dropdown-toggle::after {
+      display: none !important;
+    }
+
+    .profile-role-badge {
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      letter-spacing: 0.2px;
+      line-height: 1.3;
+    }
+
+    .profile-dropdown-menu {
+      border-radius: 14px !important;
+      min-width: 250px;
+      padding: 8px !important;
+      box-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.08) !important;
+      border: 1px solid #E2E8F0 !important;
+      margin-top: 8px !important;
+      animation: dropdownFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes dropdownFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .profile-dropdown-menu .dropdown-header-user {
+      padding: 10px 12px;
+      background: #F8FAFC;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      border: 1px solid #F1F5F9;
+    }
+
+    .profile-dropdown-menu .dropdown-item {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #334155;
+      transition: all 0.15s ease;
+    }
+
+    .profile-dropdown-menu .dropdown-item:hover {
+      background-color: #FFF1F0;
+      color: #E2211C;
+    }
+
+    .profile-dropdown-menu .dropdown-item.active {
+      background-color: #FFF1F0;
+      color: #E2211C;
+      font-weight: 600;
+    }
+
+    /* Main Card Frame (Centered 680px container for sleek mobile/app feel) */
+    .app-frame-container {
+      max-width: 680px;
+      margin: 20px auto 35px;
+      padding: 0 16px;
+    }
+
+    /* 1. Header Operational Summary Card (Reference Image 2 Style) */
+    .operational-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: 9999px;
+      padding: 5px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .operational-card:has(.op-progress-track),
+    .operational-card.full-width {
+      display: block;
+      width: 100%;
+      border-radius: var(--card-radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .op-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0;
+    }
+
+    .operational-card:has(.op-progress-track) .op-header-row,
+    .operational-card.full-width .op-header-row {
+      margin-bottom: 10px;
+    }
+
+    .op-counts-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-900);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .op-stat-pill {
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .op-stat-pill:hover {
+      background-color: #F1F5F9;
+    }
+
+    .op-stat-pill.active-pill {
+      background-color: #FEE2E2;
+      color: var(--primary-red) !important;
+    }
+
+    .op-counts-text .text-muted-count {
+      color: var(--gray-400);
+      font-weight: 500;
+    }
+
+    .live-status-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: #0284C7;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-status-dot {
+      width: 7px;
+      height: 7px;
+      background-color: #0284C7;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    /* Progress bar */
+    .op-progress-track {
+      height: 6px;
+      background-color: var(--gray-100);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .op-progress-bar {
+      height: 100%;
+      background-color: var(--primary-red);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .op-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--gray-500);
+      font-weight: 500;
+    }
+
+    /* All Outlets Breakdown Grid in Operational Card */
+    .all-outlets-breakdown-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--gray-200);
+    }
+
+    .all-outlets-breakdown-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .all-outlets-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .outlet-breakdown-card {
+      background-color: #F8FAFC;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 9px 12px;
+      transition: all 0.15s ease-in-out;
+      cursor: pointer;
+    }
+
+    .outlet-breakdown-card:hover {
+      background-color: #FEF2F2;
+      border-color: #FECACA;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .outlet-breakdown-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .outlet-breakdown-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+
+    .outlet-breakdown-stats {
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    /* 2. Outlet Picker Card (Exact matching design) */
+    .outlet-picker-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--card-radius);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .outlet-picker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .outlet-name-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gray-900);
+      letter-spacing: -0.2px;
+    }
+
+    .outlet-picker-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    .outlet-picker-left i {
+      font-size: 16px;
+      color: var(--primary-red);
+    }
+
+    .outlet-picker-right {
+      position: relative;
+      min-width: 180px;
+    }
+
+    .outlet-select-input {
+      width: 100%;
+      background-color: #F8FAFC;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 6px 30px 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-900);
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: all 0.2s ease;
+    }
+
+    .outlet-select-input:hover {
+      border-color: var(--gray-400);
+      background-color: #FFFFFF;
+    }
+
+    .outlet-select-input:focus {
+      border-color: var(--primary-red);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+
+    .outlet-picker-arrow {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      font-size: 11px;
+      color: var(--gray-500);
+    }
+
+    /* 2. Platform Filter Pills Row (Exact Image 2 Style) */
+    .platform-pills-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .platform-pills-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .platform-chip {
+      background-color: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-700);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .platform-chip:hover {
+      border-color: var(--gray-300);
+      background-color: var(--gray-50);
+    }
+
+    .platform-chip .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .platform-chip .chip-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background-color: var(--gray-100);
+      color: var(--gray-600);
+    }
+
+    /* Active Platform Pill */
+    .platform-chip.active-gofood {
+      background-color: var(--red-light);
+      border-color: var(--red-border);
+      color: var(--primary-red);
+    }
+
+    .platform-chip.active-gofood .chip-badge {
+      background-color: var(--primary-red);
+      color: #FFFFFF;
+    }
+
+    .platform-chip.active-grabfood {
+      background-color: var(--green-light);
+      border-color: var(--green-border);
+      color: var(--green-main);
+    }
+
+    .platform-chip.active-grabfood .chip-badge {
+      background-color: var(--green-main);
+      color: #FFFFFF;
+    }
+
+    .platform-chip.active-shopeefood {
+      background-color: var(--orange-light);
+      border-color: var(--orange-border);
+      color: #854D0E;
+    }
+
+    .platform-chip.active-shopeefood .chip-badge {
+      background-color: #EAB308;
+      color: #78350F;
+    }
+
+    .platform-chip.active-all {
+      background-color: var(--gray-900);
+      border-color: var(--gray-900);
+      color: #FFFFFF;
+    }
+
+    .platform-chip.active-all .chip-badge {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    /* 3. Segmented Control Switcher (Exact Image 2 Style: [ Menu ] [ Variasi ]) */
+    .segmented-control {
+      background-color: var(--gray-100);
+      border-radius: 10px;
+      padding: 3px;
+      display: flex;
+      margin-bottom: 12px;
+    }
+
+    .segmented-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-500);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .segmented-btn.active {
+      background-color: #FFFFFF;
+      color: var(--gray-900);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    /* 4. Search Bar (Exact Image 2 Style) */
+    .search-box-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-box-wrap i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-400);
+      font-size: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px 0 34px;
+      border-radius: 10px;
+      border: 1px solid var(--gray-200);
+      background-color: #FFFFFF;
+      font-size: 13px;
+      font-family: var(--font-main);
+      color: var(--gray-900);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary-red);
+    }
+
+    .search-input::placeholder {
+      color: var(--gray-400);
+    }
+
+    /* 5. Filter Chips Row (Exact Image 2 Style) */
+    .filter-chips-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .filter-chips-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .status-filter-chip {
+      background-color: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-700);
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .status-filter-chip:hover {
+      background-color: var(--gray-50);
+    }
+
+    .status-filter-chip.active-red {
+      background-color: var(--primary-red);
+      border-color: var(--primary-red);
+      color: #FFFFFF;
+    }
+
+    .status-filter-chip.active-gray {
+      background-color: var(--gray-900);
+      border-color: var(--gray-900);
+      color: #FFFFFF;
+    }
+
+    /* Critical Warning Banner */
+    .warning-alert-card {
+      background-color: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      border-radius: var(--card-radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .warning-alert-icon {
+      width: 20px;
+      height: 20px;
+      background-color: var(--primary-red);
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .warning-alert-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #991B1B;
+      margin-bottom: 2px;
+    }
+
+    .warning-alert-body {
+      font-size: 12px;
+      color: #B91C1C;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* 6. Item Card (Exact Image 2 Layout) */
+    .item-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--card-radius);
+      padding: 14px 16px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease;
+    }
+
+    .item-card:hover {
+      border-color: var(--gray-300);
+    }
+
+    .item-card.is-off {
+      background-color: #FFFDFD;
+      border-color: #FECACA;
+    }
+
+    .item-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .item-info-col {
+      flex: 1;
+    }
+
+    .item-name-heading {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gray-900);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .badge-auto-tag {
+      background-color: #FEF3C7;
+      color: #92400E;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .item-meta-outlet {
+      font-size: 12px;
+      color: var(--gray-600);
+      margin-bottom: 1px;
+    }
+
+    .item-meta-online-price {
+      font-size: 11px;
+      color: var(--gray-400);
+    }
+
+    .chip-warning-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #FEF3C7;
+      color: #92400E;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+
+    .chip-reason-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #FEE2E2;
+      color: #991B1B;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+
+    /* Right side controls */
+    .item-actions-col {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-box {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-900);
+      background-color: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 6px;
+      padding: 4px 8px;
+      white-space: nowrap;
+    }
+
+    .price-box .rp-prefix {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-400);
+      margin-right: 2px;
+    }
+
+    /* Status Badge Pill */
+    .status-badge-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .status-badge-pill.status-ON {
+      background-color: var(--green-light);
+      color: var(--green-main);
+      border: 1px solid var(--green-border);
+    }
+
+    .status-badge-pill.status-OFF {
+      background-color: var(--red-light);
+      color: var(--primary-red);
+      border: 1px solid var(--red-border);
+    }
+
+    .status-badge-pill.status-PARTIAL {
+      background-color: var(--amber-light);
+      color: var(--amber-main);
+      border: 1px solid var(--amber-border);
+    }
+
+
+    .status-badge-pill.status-UNKNOWN {
+      background-color: var(--gray-100);
+      color: var(--gray-500);
+      border: 1px solid var(--gray-200);
+    }
+
+    /* Modern Toggle Switch (Clean, Tactile & Smooth) */
+    .modern-toggle-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      margin: 0;
+    }
+
+    .modern-toggle-switch input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .toggle-slider {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background-color: #EF4444;
+      /* Merah saat OFF */
+      border-radius: 24px;
+      transition: background-color 0.25s ease;
+      display: inline-block;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .modern-toggle-switch input:checked+.toggle-slider {
+      background-color: #00B14F;
+      /* Vibrant Green */
+    }
+
+    .modern-toggle-switch input:checked+.toggle-slider:before {
+      transform: translateX(20px);
+    }
+
+    /* Partial Status Slider */
+    .toggle-slider.is-partial {
+      background-color: #F59E0B !important;
+    }
+
+    .toggle-slider.is-partial:before {
+      transform: translateX(20px);
+    }
+
+
+    /* Unknown Status Slider */
+    .toggle-slider.is-unknown {
+      background-color: #CBD5E1 !important;
+    }
+
+    .toggle-slider.is-unknown:before {
+      transform: translateX(0px) !important;
+    }
+
+    .status-toggle-btn.btn-status-UNKNOWN {
+      background-color: var(--gray-100);
+      color: var(--gray-500);
+      border: 1px solid var(--gray-200);
+    }
+
+    /* Expandable Channel Trigger (Exact Image 2 Style: "⚡ Lihat 2 Rekomendasi") */
+    .channel-expand-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #B45309;
+      cursor: pointer;
+      margin-top: 8px;
+      user-select: none;
+    }
+
+    .channel-expand-trigger:hover {
+      text-decoration: underline;
+    }
+
+    /* Expandable Sub-Card Box (Exact Image 2 Style) */
+    .channels-subcard-box {
+      background-color: #FFFDF9;
+      border: 1px solid #FEF3C7;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .channels-subcard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400E;
+      margin-bottom: 8px;
+    }
+
+    .channel-quick-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-quick-micro {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-quick-on {
+      background-color: #DCFCE7;
+      color: #166534;
+    }
+
+    .btn-quick-off {
+      background-color: #FEE2E2;
+      color: #991B1B;
+    }
+
+    /* Individual Platform Sub-row */
+    .channel-sub-row {
+      background-color: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .channel-sub-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .channel-brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot-indicator {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .channel-brand-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+
+    .channel-sub-meta {
+      font-size: 11px;
+      color: var(--gray-400);
+    }
+
+    .channel-action-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .channel-action-btn.is-active {
+      background-color: var(--green-light);
+      border-color: var(--green-border);
+      color: var(--green-main);
+    }
+
+    .channel-action-btn.is-inactive {
+      background-color: var(--red-light);
+      border-color: var(--red-border);
+      color: var(--primary-red);
+    }
+
+    /* Sticky Bottom Action Bar (Exact Image 2 Style) */
+    .sticky-action-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--gray-200);
+      padding: 10px 16px;
+      z-index: 1030;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .footer-inner-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-footer-secondary {
+      flex: 1;
+      height: 42px;
+      border: 1px solid var(--gray-300);
+      background-color: #FFFFFF;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-footer-secondary:hover {
+      background-color: var(--gray-50);
+    }
+
+    /* Menu Discrepancy (Menu Tidak Sinkron) Styles */
+    .discrepancy-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 576px) {
+      .discrepancy-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .discrepancy-stat-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .discrepancy-stat-number {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gray-900);
+      line-height: 1.1;
+    }
+
+    .discrepancy-stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-500);
+      margin-top: 3px;
+    }
+
+    /* Platform Availability Tag Pills */
+    .plat-avail-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .plat-avail-tag.tag-avail {
+      background-color: var(--green-light);
+      border: 1px solid var(--green-border);
+      color: var(--green-main);
+    }
+
+    .plat-avail-tag.tag-unavail {
+      background-color: #FEE2E2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+    }
+
+    .plat-avail-tag.tag-check {
+      background-color: #FEF3C7;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+    }
+
+    .candidate-mismatch-box {
+      background-color: #FFFDF9;
+      border: 1px dashed #F59E0B;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #92400E;
+      line-height: 1.4;
+    }
+
+    .btn-footer-primary {
+      flex: 1;
+      height: 42px;
+      border: none;
+      background-color: var(--primary-red);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-footer-primary:hover {
+      background-color: var(--primary-red-hover);
+    }
+
+    /* Modals */
+    .modal-content {
+      border-radius: 14px;
+      border: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .modal-header {
+      border-bottom: 1px solid var(--gray-200);
+      padding: 14px 18px;
+    }
+
+    .modal-body {
+      padding: 18px;
+    }
+
+    .modal-footer {
+      border-top: 1px solid var(--gray-200);
+      padding: 12px 18px;
+    }
+
+    /* In-App System Toast Container */
+    .system-toast-container {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 10900;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 400px;
+      width: calc(100% - 48px);
+      pointer-events: none;
+    }
+
+    .system-toast-card {
+      pointer-events: auto;
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--gray-200);
+      padding: 12px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transform: translateY(-16px) scale(0.96);
+      opacity: 0;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .system-toast-card.show {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .system-toast-card.hide {
+      transform: translateY(-12px) scale(0.96);
+      opacity: 0;
+    }
+
+    .system-toast-icon-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .system-toast-icon-wrap.success {
+      background-color: #ECFDF5;
+      color: #10B981;
+      border: 1px solid #A7F3D0;
+    }
+
+    .system-toast-icon-wrap.error {
+      background-color: #FEF2F2;
+      color: #EF4444;
+      border: 1px solid #FECACA;
+    }
+
+    .system-toast-icon-wrap.warning {
+      background-color: #FFFBEB;
+      color: #F59E0B;
+      border: 1px solid #FDE68A;
+    }
+
+    .system-toast-icon-wrap.info {
+      background-color: #EFF6FF;
+      color: #3B82F6;
+      border: 1px solid #BFDBFE;
+    }
+
+    .system-toast-content {
+      flex-grow: 1;
+      min-width: 0;
+    }
+
+    .system-toast-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 2px;
+    }
+
+    .system-toast-message {
+      font-size: 12px;
+      color: var(--gray-700);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .system-toast-close {
+      background: transparent;
+      border: none;
+      color: var(--gray-400);
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top App Navigation -->
+  <nav class="app-navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span>FoodMaster</span>
+        <span class="brand-dot"></span>
+      </a>
+
+      <div class="nav-tabs-group">
+        <a href="index.html" class="nav-pill-link active"><i class="bi bi-toggle2-on"></i> Menu & Modifier</a>
+      </div>
+
+      <!-- Profile Dropdown Menu (Audit Log, Staff & Settings berada di dalam Profile) -->
+      <div class="dropdown">
+        <button class="profile-dropdown-btn dropdown-toggle" type="button" id="userProfileDropdown"
+          data-bs-toggle="dropdown" aria-expanded="false" title="Menu Profil & Akses Cepat">
+          <i class="bi bi-person-circle text-danger" style="font-size: 19px;"></i>
+          <span class="d-none d-sm-inline fw-semibold text-dark" style="font-size: 13.5px; letter-spacing: -0.2px;">Rian
+            Pratama</span>
+          <span class="profile-role-badge d-none d-md-inline">Owner</span>
+          <i class="bi bi-caret-down-fill text-secondary ms-0.5" style="font-size: 10px; color: #334155;"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end profile-dropdown-menu shadow-sm"
+          aria-labelledby="userProfileDropdown">
+          <li class="dropdown-header-user">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-person-circle text-danger fs-5"></i>
+              <div>
+                <div class="fw-bold text-dark" style="font-size: 13px;">Rian Pratama</div>
+                <div class="text-muted" style="font-size: 11px;">Owner &bull; Waroenk Uwenak</div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <a class="dropdown-item" href="audit-log.html">
+              <i class="bi bi-journal-text text-danger fs-6"></i>
+              <div class="d-flex flex-column">
+                <span class="fw-semibold">Audit Log</span>
+                <small class="text-muted" style="font-size: 10.5px;">Riwayat aktivitas &amp; perubahan stok</small>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="staff-management.html">
+              <i class="bi bi-people text-secondary fs-6"></i>
+              <div class="d-flex flex-column">
+                <span class="fw-semibold">Staff (Wewenang &amp; Tim)</span>
+                <small class="text-muted" style="font-size: 10.5px;">Kelola hak akses &amp; wewenang kasir</small>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="settings.html">
+              <i class="bi bi-gear text-secondary fs-6"></i>
+              <div class="d-flex flex-column">
+                <span class="fw-semibold">Settings (Pengaturan)</span>
+                <small class="text-muted" style="font-size: 10.5px;">Notifikasi WhatsApp &amp; integrasi OFD</small>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Centered App Container -->
+  <div class="app-frame-container">
+
+    <!-- 1. Pemilih Lokasi Outlet & Info Nama Outlet: Nama Outlet di atas, Lokasi Outlet di bawahnya -->
+    <div class="outlet-picker-card">
+      <!-- Baris Atas: Nama Outlet -->
+      <div class="outlet-picker-row pb-2 border-bottom">
+        <div class="outlet-picker-left">
+          <i class="bi bi-shop text-danger"></i>
+          <span class="outlet-picker-label">Nama Outlet:</span>
+        </div>
+        <div class="outlet-name-text d-flex align-items-center gap-2 flex-wrap" id="headerOutletName">
+          <span class="fw-bold text-dark" id="outletDisplayTitle">Penyetan Uwenak - Gwalk Citraland</span>
+          <span class="badge border" id="outletThemeBadge"
+            style="font-size: 11px; font-weight: 700; border-radius: 6px; background-color: #FEF2F2; color: #DC2626; border-color: #FECACA !important;">Penyetan</span>
+        </div>
+      </div>
+
+      <!-- Baris Bawah: Lokasi Outlet -->
+      <div class="outlet-picker-row">
+        <div class="outlet-picker-left">
+          <i class="bi bi-geo-alt-fill text-danger"></i>
+          <span class="outlet-picker-label">Lokasi Outlet:</span>
+        </div>
+        <div class="outlet-picker-right">
+          <select id="outletSelector" class="outlet-select-input" onchange="handleOutletChange(this.value)">
+            <option value="0">Semua Outlet &amp; Resto (3 Usaha)</option>
+            <option value="1">Sambikerep &bull; Bakso Mas Rian</option>
+            <option value="2" selected>Gwalk &bull; Penyetan Uwenak</option>
+            <option value="3">Northwest &bull; Golden Wok Chinese Food</option>
+          </select>
+          <i class="bi bi-chevron-down outlet-picker-arrow"></i>
+        </div>
+      </div>
+
+      <!-- CTA Pilih Cabang Langsung saat 'Semua Outlet' aktif -->
+      <div id="quickOutletCtaWrap" class="quick-outlet-cta-wrap" style="display: none;">
+        <div class="quick-outlet-cta-label">
+          <i class="bi bi-cursor-fill text-danger"></i>
+          <span>Pilih Cabang Langsung:</span>
+        </div>
+        <div class="quick-outlet-cta-buttons" id="quickOutletCtaButtons">
+          <button type="button" class="btn-quick-outlet-pill" onclick="handleOutletChange('1')"
+            title="Beralih langsung ke Sambikerep">
+            <span class="quick-outlet-dot" style="background-color: #E2211C;"></span>
+            <span class="quick-outlet-name">Sambikerep</span>
+            <span class="quick-outlet-theme">Penyetan</span>
+          </button>
+          <button type="button" class="btn-quick-outlet-pill" onclick="handleOutletChange('2')"
+            title="Beralih langsung ke Gwalk">
+            <span class="quick-outlet-dot" style="background-color: #00B14F;"></span>
+            <span class="quick-outlet-name">Gwalk</span>
+            <span class="quick-outlet-theme">Penyetan</span>
+          </button>
+          <button type="button" class="btn-quick-outlet-pill" onclick="handleOutletChange('3')"
+            title="Beralih langsung ke Northwest">
+            <span class="quick-outlet-dot" style="background-color: #EAB308;"></span>
+            <span class="quick-outlet-name">Northwest</span>
+            <span class="quick-outlet-theme">Chinese Food</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Informasi Yang Aktif Mana Saja (Summary Card) -->
+    <div class="operational-card">
+      <div class="op-header-row">
+        <div class="op-counts-text">
+          <span class="op-stat-pill active-pill" id="statPillAll" onclick="filterByStatusSummary('ALL')"
+            title="Semua menu">
+            Semua: <strong id="labelTotal">11</strong> Menu
+          </span>
+          <span class="text-muted">&bull;</span>
+          <span class="op-stat-pill text-success" id="statPillOn" onclick="filterByStatusSummary('ON')"
+            title="Filter menu aktif">
+            Aktif: <strong id="labelActive">7</strong>
+          </span>
+          <span class="text-muted">&bull;</span>
+          <span class="op-stat-pill text-danger" id="statPillOff" onclick="filterByStatusSummary('OFF')"
+            title="Filter menu mati">
+            Mati: <strong id="labelOff">1</strong>
+          </span>
+        </div>
+        <div class="live-status-pill">
+          <span class="live-status-dot"></span>
+          <span>Autosave aktif</span>
+        </div>
+      </div>
+
+      <div class="op-progress-track">
+        <div class="op-progress-bar" id="progressBarFill" style="width: 64%;"></div>
+      </div>
+
+      <div class="op-progress-meta">
+        <span id="labelPercent">64% menu aktif</span>
+        <span>Sinkronisasi otomatis aktif</span>
+      </div>
+
+      <!-- Breakdown Rincian Tiap Outlet saat memilih 'Semua Outlet' -->
+      <div id="allOutletsBreakdownWrap" class="all-outlets-breakdown-section" style="display: none;">
+        <div class="all-outlets-breakdown-title">
+          <span><i class="bi bi-geo-alt-fill text-danger me-1"></i> Rincian Status Per Cabang:</span>
+          <span class="text-muted fw-normal" style="font-size: 10.5px; text-transform: none;">Klik cabang untuk
+            beralih</span>
+        </div>
+        <div class="all-outlets-breakdown-grid" id="allOutletsBreakdownList"></div>
+      </div>
+    </div>
+
+    <!-- 3. Pemilih Aplikator: Bawahnya bisa memilih Aplikator Shopee, grab, go -->
+    <div class="platform-pills-wrap">
+      <div class="platform-chip active-all" id="pillAll" onclick="setPlatformFilter('all', this)">
+        <span>Semua Saluran</span>
+        <span class="chip-badge" id="countPillAll">11</span>
+      </div>
+      <div class="platform-chip" id="pillShopeefood" onclick="setPlatformFilter('shopeefood', this)">
+        <span class="chip-dot" style="background-color: var(--orange-main);"></span>
+        <span>ShopeeFood</span>
+        <span class="chip-badge" id="countPillShopeefood">8 ON</span>
+      </div>
+      <div class="platform-chip" id="pillGrabfood" onclick="setPlatformFilter('grabfood', this)">
+        <span class="chip-dot" style="background-color: var(--green-main);"></span>
+        <span>GrabFood</span>
+        <span class="chip-badge" id="countPillGrabfood">6 ON</span>
+      </div>
+      <div class="platform-chip" id="pillGofood" onclick="setPlatformFilter('gofood', this)">
+        <span class="chip-dot" style="background-color: var(--primary-red);"></span>
+        <span>GoFood</span>
+        <span class="chip-badge" id="countPillGofood">7 ON</span>
+      </div>
+    </div>
+
+    <!-- 4. Pemilih Menu/Modifier: Kemudian baru memilih Menu/Modifier -->
+    <div class="segmented-control">
+      <button type="button" class="segmented-btn" id="tabBtnMenu" onclick="switchMainTab('menu')">
+        <i class="bi bi-grid-fill"></i> Menu
+      </button>
+      <button type="button" class="segmented-btn active" id="tabBtnModifier" onclick="switchMainTab('modifier')">
+        <i class="bi bi-layers-fill"></i> Variasi (Modifier)
+      </button>
+    </div>
+
+    <!-- 5. Searchbar: Kemudian baru searchbar -->
+    <div class="search-box-wrap mb-3">
+      <i class="bi bi-search"></i>
+      <input type="text" id="menuSearchInput" class="search-input" placeholder="Cari nama menu..."
+        oninput="handleSearchInput(this.value)">
+    </div>
+
+
+
+    <!-- Items List Container -->
+    <div id="itemListContainer">
+      <div class="text-center py-5">
+        <div class="spinner-border spinner-border-sm text-danger" role="status"></div>
+        <div class="text-muted small mt-2">Memuat daftar monitoring...</div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- Modal Aksi Massal (Bulk Action) -->
+  <div class="modal fade" id="bulkModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold">Aksi Massal ON / OFF Menu</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-3">
+            Pilih tindakan serentak untuk seluruh menu pada outlet <strong id="bulkOutletName">Sambikerep</strong>.
+          </p>
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Tindakan</label>
+            <select id="bulkTargetAction" class="form-select form-select-sm">
+              <option value="ON">🟢 Aktifkan Semua Menu (Nyalakan)</option>
+              <option value="OFF">🔴 Nonaktifkan Semua Menu (Matikan Sementara)</option>
+            </select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label small fw-bold">Alasan Tindakan Massal</label>
+            <input type="text" id="bulkReasonText" class="form-control form-control-sm" value="Aksi massal oleh Owner">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-light fw-bold" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-sm btn-primary fw-bold px-3" onclick="submitBulkAction()">
+            Jalankan Aksi Massal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Ketidaksinkronan Menu (PRD Seksi 6: Detail Menu) -->
+  <div class="modal fade" id="modalDiscrepancyDetail" tabindex="-1" aria-labelledby="modalDiscrepancyTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold" id="modalDiscrepancyTitle">
+            <i class="bi bi-shuffle text-danger me-2"></i> Analisis Detail Ketidaksinkronan Menu
+          </h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-3" id="discrepancyModalBody">
+          <!-- Populated dynamically via openDiscrepancyDetail -->
+        </div>
+        <div class="modal-footer d-flex justify-content-between align-items-center">
+          <div class="small text-muted" id="modalSyncTimestamp">
+            <i class="bi bi-clock-history me-1"></i> Sinkronisasi terakhir: -
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-light fw-bold px-3" data-bs-dismiss="modal">Tutup</button>
+            <button type="button" class="btn btn-sm btn-danger fw-bold px-3" id="btnToggleReviewed"
+              onclick="toggleReviewedStatus()">
+              <i class="bi bi-check2-circle me-1"></i> Tandai Sudah Diperiksa
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+
+    function showToast(message, type = 'success', title = null) {
+      const container = document.getElementById('systemToastContainer');
+      if (!container) return;
+      const defaultTitles = { success: 'Berhasil', error: 'Terjadi Kesalahan', warning: 'Peringatan', info: 'Informasi' };
+      const icons = { success: 'bi-check-circle-fill', error: 'bi-x-circle-fill', warning: 'bi-exclamation-triangle-fill', info: 'bi-info-circle-fill' };
+      const toastTitle = title || defaultTitles[type] || 'Notifikasi';
+      const toastEl = document.createElement('div');
+      toastEl.className = 'system-toast-card';
+      toastEl.innerHTML = `
+        <div class="system-toast-icon-wrap ${type}"><i class="bi ${icons[type] || 'bi-info-circle-fill'}"></i></div>
+        <div class="system-toast-content"><div class="system-toast-title">${toastTitle}</div><div class="system-toast-message">${message}</div></div>
+        <button type="button" class="system-toast-close"><i class="bi bi-x"></i></button>
+      `;
+      container.appendChild(toastEl);
+      requestAnimationFrame(() => toastEl.classList.add('show'));
+      const dismiss = () => {
+        toastEl.classList.remove('show');
+        toastEl.classList.add('hide');
+        setTimeout(() => { if (toastEl.parentNode) toastEl.parentNode.removeChild(toastEl); }, 300);
+      };
+      toastEl.querySelector('.system-toast-close').addEventListener('click', dismiss);
+      setTimeout(dismiss, 3800);
+    }
+    window.alert = function (msg) { showToast(msg, 'info'); };
+
+    let activeTab = 'modifier'; // 'menu' | 'modifier' | 'discrepancy'
+    const storedOutletId = localStorage.getItem('foodmaster_selected_outlet_id');
+    const urlOutletParam = new URLSearchParams(window.location.search).get('outlet_id');
+    let selectedOutletId = urlOutletParam !== null ? parseInt(urlOutletParam) : ((storedOutletId !== null && storedOutletId !== '') ? parseInt(storedOutletId) : 2);
+    let activeStatusFilter = 'ALL';
+    let activePlatformFilter = 'all';
+    let searchQuery = '';
+    let expandedMap = { 1: false, 4: true }; // Gulai Tunjang open by default (like Image 2)
+    let expandedModGroupMap = { 1: true, 22: true, 28: true, 31: true }; // First modifier groups open by default
+    let expandedModOptionMap = {}; // Per-channel modifier option control map
+    let expandedDiscrepancyMap = { 105: true }; // Kalasan open by default to show candidate note
+
+    let menuList = [];
+    let modifierList = [];
+    let pendingOffCallback = null;
+
+    let bsBulkModal = null;
+    let bsDiscrepancyModal = null;
+
+    // Discrepancy State
+    let discrepancyList = [];
+    let discrepancySummary = null;
+    let activeDiscrepancyTypeFilter = 'ALL';
+    let activeDiscrepancyPlatformFilter = 'all';
+    let discrepancySearchQuery = '';
+    let currentDetailItemId = null;
+    let reviewedDiscrepancies = {};
+
+    // Fallback Mock Data for Offline / Static Prototype
+    const fallbackDiscrepancies = {
+      1: {
+        summary: { total_discrepancies: 5, one_platform_count: 2, two_platforms_count: 2, name_mismatch_count: 1 },
+        items: [
+          {
+            id: 101,
+            name: "Nasi Goreng Spesial Minang",
+            outlet_id: 1,
+            outlet_name: "Sambikerep",
+            discrepancy_type: "TWO_PLATFORMS",
+            discrepancy_label: "Hanya di 2 Platform",
+            platform_count: 2,
+            last_sync: "5 menit lalu",
+            platforms: {
+              gofood: { available: true, name: "Nasi Goreng Spesial Minang", price: 27000, status: "ON" },
+              grabfood: { available: true, name: "Nasi Goreng Spesial Minang", price: 27000, status: "ON" },
+              shopeefood: { available: false, name: null, price: null, status: "NOT_FOUND", reason: "Menu tidak terdaftar di katalog ShopeeFood" }
+            },
+            candidates: null
+          },
+          {
+            id: 102,
+            name: "Ayam Geprek Sambal Korek",
+            outlet_id: 1,
+            outlet_name: "Sambikerep",
+            discrepancy_type: "TWO_PLATFORMS",
+            discrepancy_label: "Hanya di 2 Platform",
+            platform_count: 2,
+            last_sync: "12 menit lalu",
+            platforms: {
+              gofood: { available: true, name: "Ayam Geprek Sambal Korek", price: 24000, status: "ON" },
+              grabfood: { available: false, name: null, price: null, status: "NOT_FOUND", reason: "Menu tidak terdaftar di katalog GrabFood" },
+              shopeefood: { available: true, name: "Ayam Geprek Sambal Korek", price: 24000, status: "ON" }
+            },
+            candidates: null
+          },
+          {
+            id: 103,
+            name: "Jus Alpukat Kocok",
+            outlet_id: 1,
+            outlet_name: "Sambikerep",
+            discrepancy_type: "ONE_PLATFORM",
+            discrepancy_label: "Hanya di 1 Platform",
+            platform_count: 1,
+            last_sync: "8 menit lalu",
+            platforms: {
+              gofood: { available: true, name: "Jus Alpukat Kocok", price: 18000, status: "ON" },
+              grabfood: { available: false, name: null, price: null, status: "NOT_FOUND", reason: "Menu tidak terdaftar di katalog GrabFood" },
+              shopeefood: { available: false, name: null, price: null, status: "NOT_FOUND", reason: "Menu tidak terdaftar di katalog ShopeeFood" }
+            },
+            candidates: null
+          },
+          {
+            id: 104,
+            name: "Sate Padang Lidah Sapi",
+            outlet_id: 1,
+            outlet_name: "Sambikerep",
+            discrepancy_type: "ONE_PLATFORM",
+            discrepancy_label: "Hanya di 1 Platform",
+            platform_count: 1,
+            last_sync: "15 menit lalu",
+            platforms: {
+              gofood: { available: false, name: null, price: null, status: "NOT_FOUND", reason: "Menu tidak terdaftar di katalog GoFood" },
+              grabfood: { available: false, name: null, price: null, status: "NOT_FOUND", reason: "Menu tidak terdaftar di katalog GrabFood" },
+              shopeefood: { available: true, name: "Sate Padang Lidah Sapi", price: 35000, status: "ON" }
+            },
+            candidates: null
+          },
+          {
+            id: 105,
+            name: "Ayam Goreng Kalasan",
+            outlet_id: 1,
+            outlet_name: "Sambikerep",
+            discrepancy_type: "NAME_MISMATCH",
+            discrepancy_label: "Perlu Diperiksa (Nama Berbeda)",
+            platform_count: 2,
+            last_sync: "3 menit lalu",
+            platforms: {
+              gofood: { available: true, name: "Ayam Goreng Kalasan", price: 28000, status: "ON" },
+              grabfood: { available: false, name: null, price: null, status: "CANDIDATE_FOUND", reason: "Nama persis tidak ditemukan, ada kandidat serupa" },
+              shopeefood: { available: true, name: "Ayam Goreng Kalasan", price: 28000, status: "ON" }
+            },
+            candidates: [
+              {
+                platform: "grabfood",
+                platform_name: "GrabFood",
+                candidate_name: "Ayam Kalasan Goreng Kremes",
+                candidate_price: 29000,
+                similarity_score: 84,
+                note: "Nama berbeda dengan GoFood & ShopeeFood. Perlu verifikasi manual owner apakah menu ini sama."
+              }
+            ]
+          }
+        ]
+      },
+      2: {
+        summary: { total_discrepancies: 3, one_platform_count: 1, two_platforms_count: 2, name_mismatch_count: 0 },
+        items: [
+          {
+            id: 201,
+            name: "Bebek Goreng Sambal Ijo",
+            outlet_id: 2,
+            outlet_name: "Gwalk",
+            discrepancy_type: "TWO_PLATFORMS",
+            discrepancy_label: "Hanya di 2 Platform",
+            platform_count: 2,
+            last_sync: "20 menit lalu",
+            platforms: {
+              gofood: { available: true, name: "Bebek Goreng Sambal Ijo", price: 38000, status: "ON" },
+              grabfood: { available: true, name: "Bebek Goreng Sambal Ijo", price: 38000, status: "ON" },
+              shopeefood: { available: false, name: null, price: null, status: "NOT_FOUND", reason: "Menu tidak terdaftar di katalog ShopeeFood" }
+            },
+            candidates: null
+          },
+          {
+            id: 202,
+            name: "Es Cendol Durian",
+            outlet_id: 2,
+            outlet_name: "Gwalk",
+            discrepancy_type: "ONE_PLATFORM",
+            discrepancy_label: "Hanya di 1 Platform",
+            platform_count: 1,
+            last_sync: "10 menit lalu",
+            platforms: {
+              gofood: { available: false, name: null, price: null, status: "NOT_FOUND", reason: "Menu tidak terdaftar di GoFood" },
+              grabfood: { available: true, name: "Es Cendol Durian", price: 22000, status: "ON" },
+              shopeefood: { available: false, name: null, price: null, status: "NOT_FOUND", reason: "Menu tidak terdaftar di ShopeeFood" }
+            },
+            candidates: null
+          },
+          {
+            id: 203,
+            name: "Soto Betawi Daging",
+            outlet_id: 2,
+            outlet_name: "Gwalk",
+            discrepancy_type: "TWO_PLATFORMS",
+            discrepancy_label: "Hanya di 2 Platform",
+            platform_count: 2,
+            last_sync: "6 menit lalu",
+            platforms: {
+              gofood: { available: true, name: "Soto Betawi Daging", price: 36000, status: "ON" },
+              grabfood: { available: false, name: null, price: null, status: "NOT_FOUND", reason: "Menu tidak terdaftar di GrabFood" },
+              shopeefood: { available: true, name: "Soto Betawi Daging", price: 36000, status: "ON" }
+            },
+            candidates: null
+          }
+        ]
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      bsBulkModal = new bootstrap.Modal(document.getElementById('bulkModal'));
+      bsDiscrepancyModal = new bootstrap.Modal(document.getElementById('modalDiscrepancyDetail'));
+
+      updateOutletDisplay(selectedOutletId);
+      fetchData();
+      fetchDiscrepancyData();
+    });
+
+    async function fetchData() {
+      try {
+        const url = `/api/menus?outlet_id=${selectedOutletId}&status=${activeStatusFilter === 'ALL' ? '' : activeStatusFilter}&platform=${activePlatformFilter}&search=${encodeURIComponent(searchQuery)}`;
+        const modUrl = `/api/modifiers?outlet_id=${selectedOutletId}&platform=${activePlatformFilter}&search=${encodeURIComponent(searchQuery)}`;
+        const [resMenu, resMod, resOverview] = await Promise.all([
+          fetch(url).then(r => r.json()),
+          fetch(modUrl).then(r => r.json()),
+          fetch('/api/overview').then(r => r.json())
+        ]);
+
+        menuList = resMenu.menus || [];
+        modifierList = resMod.groups || [];
+
+        // If no group is open yet, open the first one by default
+        if (modifierList.length > 0 && Object.keys(expandedModGroupMap).length === 0) {
+          expandedModGroupMap[modifierList[0].id] = true;
+        }
+
+        renderHeader(resOverview);
+        renderContent();
+      } catch (err) {
+        console.error('Fetch error:', err);
+      }
+    }
+
+    function renderHeader(overview) {
+      if (!overview || !overview.stats) return;
+
+      const s = overview.stats;
+      const elTotal = document.getElementById('labelTotal');
+      if (elTotal) elTotal.innerText = s.total_menus || 11;
+      const elActive = document.getElementById('labelActive');
+      if (elActive) elActive.innerText = s.on_count !== undefined ? s.on_count : 7;
+      const elOff = document.getElementById('labelOff');
+      if (elOff) elOff.innerText = s.off_count !== undefined ? s.off_count : 1;
+      const elPartial = document.getElementById('labelPartial');
+      if (elPartial) elPartial.innerText = s.partial_count !== undefined ? s.partial_count : 1;
+
+      const pct = s.total_menus > 0 ? Math.round((s.on_count / s.total_menus) * 100) : 64;
+      const elProgress = document.getElementById('progressBarFill');
+      if (elProgress) elProgress.style.width = `${pct}%`;
+      const elPercent = document.getElementById('labelPercent');
+      if (elPercent) elPercent.innerText = `${pct}% menu aktif`;
+
+      // Update header outlet title and badge
+      if (typeof updateOutletDisplay === 'function') {
+        updateOutletDisplay(selectedOutletId);
+      }
+      const selOutlet = document.getElementById('outletSelector');
+      if (selOutlet && String(selOutlet.value) !== String(selectedOutletId)) {
+        selOutlet.value = selectedOutletId;
+      }
+
+      // Render All Outlets Breakdown if in 'Semua Outlet'
+      const breakdownWrap = document.getElementById('allOutletsBreakdownWrap');
+      const breakdownList = document.getElementById('allOutletsBreakdownList');
+      if (breakdownWrap && breakdownList) {
+        if (selectedOutletId === 0 && overview.outlets && overview.outlets.length > 0) {
+          const validOutlets = overview.outlets.filter(o => o.total_menus > 0);
+          breakdownList.innerHTML = validOutlets.map(o => {
+            const info = outletInfoMap[o.id] || {
+              title: o.outlet_name || o.name,
+              brand: o.resto_name || "Restoran",
+              theme: o.theme || "Kuliner",
+              themeBg: "#F1F5F9",
+              themeColor: "#475569",
+              themeBorder: "#CBD5E1"
+            };
+            return `
+            <div class="outlet-breakdown-card" onclick="selectOutletFromBreakdown(${o.id})" title="Beralih ke Resto ${info.brand}">
+              <div class="outlet-breakdown-header mb-1">
+                <div class="outlet-breakdown-name d-flex align-items-center gap-1">
+                  <i class="bi bi-shop text-danger me-1"></i>
+                  <span class="fw-bold">${info.brand}</span>
+                </div>
+                <span class="badge border" style="font-size: 10px; font-weight: 700; background-color: ${info.themeBg}; color: ${info.themeColor}; border-color: ${info.themeBorder} !important;">
+                  ${info.theme}
+                </span>
+              </div>
+              <div class="text-muted small mb-2" style="font-size: 11.5px;">
+                <i class="bi bi-geo-alt me-1"></i>${info.title}
+              </div>
+              <div class="outlet-breakdown-stats d-flex align-items-center justify-content-between pt-1 border-top">
+                <span class="text-success fw-bold">${o.on_menus} Aktif</span>
+                <span class="text-muted">&bull;</span>
+                <span class="text-danger fw-bold">${o.off_menus} Mati</span>
+                ${o.partial_menus > 0 ? `
+                  <span class="text-muted">&bull;</span>
+                  <span class="text-warning fw-bold">${o.partial_menus} Sebagian</span>
+                ` : ''}
+                <span class="badge bg-light text-secondary border ms-auto" style="font-size: 10.5px;">
+                  ${o.total_menus} Menu
+                </span>
+              </div>
+            </div>
+          `;
+          }).join('');
+          breakdownWrap.style.display = 'block';
+        } else {
+          breakdownWrap.style.display = 'none';
+        }
+      }
+    }
+
+    function selectOutletFromBreakdown(outletId) {
+      const sel = document.getElementById('outletSelector');
+      if (sel) {
+        sel.value = outletId;
+        handleOutletChange(outletId);
+      }
+    }
+
+    function filterByStatusSummary(status) {
+      activeStatusFilter = status;
+      ['statPillAll', 'statPillOn', 'statPillOff', 'statPillPartial'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active-pill');
+      });
+      if (status === 'ALL') {
+        const el = document.getElementById('statPillAll');
+        if (el) el.classList.add('active-pill');
+      } else if (status === 'ON') {
+        const el = document.getElementById('statPillOn');
+        if (el) el.classList.add('active-pill');
+      } else if (status === 'OFF') {
+        const el = document.getElementById('statPillOff');
+        if (el) el.classList.add('active-pill');
+      } else if (status === 'PARTIAL') {
+        const el = document.getElementById('statPillPartial');
+        if (el) el.classList.add('active-pill');
+      }
+      fetchData();
+    }
+
+    function switchMainTab(tab) {
+      if (tab === 'menu') {
+        window.location.href = 'index.html';
+        return;
+      }
+      activeTab = tab;
+      const tabMenu = document.getElementById('tabBtnMenu');
+      const tabMod = document.getElementById('tabBtnModifier');
+      if (tabMenu) tabMenu.classList.toggle('active', tab === 'menu');
+      if (tabMod) tabMod.classList.toggle('active', tab === 'modifier');
+
+      const searchInput = document.getElementById('menuSearchInput');
+      if (searchInput) {
+        searchInput.placeholder = 'Cari nama variasi / modifier...';
+      }
+
+      renderContent();
+    }
+
+    function setStatusFilter(status, el) {
+      filterByStatusSummary(status);
+    }
+
+    function setPlatformFilter(platform, el) {
+      activePlatformFilter = platform;
+      document.querySelectorAll('.platform-pills-wrap .platform-chip').forEach(p => {
+        p.classList.remove('active-all', 'active-gofood', 'active-grabfood', 'active-shopeefood');
+      });
+
+      if (platform === 'all') el.classList.add('active-all');
+      else if (platform === 'gofood') el.classList.add('active-gofood');
+      else if (platform === 'grabfood') el.classList.add('active-grabfood');
+      else if (platform === 'shopeefood') el.classList.add('active-shopeefood');
+
+      fetchData();
+      if (typeof fetchDiscrepancyData === 'function') {
+        activeDiscrepancyPlatformFilter = platform;
+        fetchDiscrepancyData();
+      }
+    }
+
+    const outletInfoMap = {
+      0: {
+        title: "Semua Restoran (3 Usaha)",
+        theme: "Multi-Resto",
+        themeBg: "#F8FAFC",
+        themeColor: "#475569",
+        themeBorder: "#E2E8F0",
+        location: "Semua Outlet",
+        brand: "Multi-Resto Group"
+      },
+      1: {
+        title: "Bakso Mas Rian - Sambikerep",
+        theme: "Bakso",
+        themeBg: "#FEFCE8",
+        themeColor: "#A16207",
+        themeBorder: "#FDE047",
+        location: "Sambikerep",
+        brand: "Bakso Sapi & Cuanki Mas Rian"
+      },
+      2: {
+        title: "Penyetan Uwenak - Gwalk Citraland",
+        theme: "Penyetan",
+        themeBg: "#FEF2F2",
+        themeColor: "#DC2626",
+        themeBorder: "#FECACA",
+        location: "Gwalk",
+        brand: "Waroenk Penyetan Uwenak"
+      },
+      3: {
+        title: "Golden Wok Chinese Food - Northwest",
+        theme: "Chinese Food",
+        themeBg: "#EFF6FF",
+        themeColor: "#2563EB",
+        themeBorder: "#BFDBFE",
+        location: "Northwest",
+        brand: "Depot Oriental Golden Wok"
+      }
+    };
+
+    function updateOutletDisplay(outletId) {
+      const info = outletInfoMap[outletId] || outletInfoMap[1];
+      const titleEl = document.getElementById('outletDisplayTitle');
+      const badgeEl = document.getElementById('outletThemeBadge');
+      if (titleEl) {
+        titleEl.textContent = info.title;
+      }
+      if (badgeEl) {
+        badgeEl.textContent = info.theme;
+        badgeEl.style.backgroundColor = info.themeBg;
+        badgeEl.style.color = info.themeColor;
+        badgeEl.style.borderColor = info.themeBorder;
+      }
+      const ctaWrap = document.getElementById('quickOutletCtaWrap');
+      if (ctaWrap) {
+        ctaWrap.style.display = (outletId === 0) ? 'flex' : 'none';
+      }
+    }
+
+    function handleOutletChange(val) {
+      selectedOutletId = parseInt(val);
+      const sel = document.getElementById('outletSelector');
+      if (sel && String(sel.value) !== String(selectedOutletId)) {
+        sel.value = String(selectedOutletId);
+      }
+      localStorage.setItem('foodmaster_selected_outlet_id', String(selectedOutletId));
+      const outletNameMap = { 0: 'all', 1: 'Sambikerep', 2: 'Gwalk', 3: 'Northwest' };
+      localStorage.setItem('foodmaster_selected_outlet_name', outletNameMap[selectedOutletId] || 'Sambikerep');
+      activePlatformFilter = 'all';
+      updateOutletDisplay(selectedOutletId);
+      fetchData();
+      if (typeof fetchDiscrepancyData === 'function') {
+        fetchDiscrepancyData();
+      }
+    }
+
+    let searchDebounceTimer = null;
+    function handleSearchInput(val) {
+      searchQuery = val;
+      discrepancySearchQuery = val;
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        if (activeTab === 'discrepancy') {
+          fetchDiscrepancyData();
+        } else {
+          fetchData();
+        }
+      }, 250);
+    }
+
+    function toggleRowExpand(id) {
+      expandedMap[id] = !expandedMap[id];
+      renderContent();
+    }
+
+    function renderContent() {
+      const container = document.getElementById('itemListContainer');
+      if (activeTab === 'menu') {
+        renderMenuCards(container);
+      } else if (activeTab === 'modifier') {
+        renderModifierCards(container);
+      } else if (activeTab === 'discrepancy') {
+        renderDiscrepancyCards(container);
+      }
+    }
+
+    async function fetchDiscrepancyData() {
+      try {
+        const url = `/api/menu-discrepancies?outlet_id=${selectedOutletId}&search=${encodeURIComponent(discrepancySearchQuery)}&discrepancy_type=${activeDiscrepancyTypeFilter}&platform=${activeDiscrepancyPlatformFilter}`;
+        let resData = null;
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            resData = await res.json();
+          }
+        } catch (e) {
+          console.warn('Backend discrepancy endpoint error, fallback to mock data:', e);
+        }
+
+        if (!resData || !resData.success) {
+          const outletData = fallbackDiscrepancies[selectedOutletId] || fallbackDiscrepancies[1];
+          let items = [...outletData.items];
+          if (discrepancySearchQuery) {
+            const q = discrepancySearchQuery.toLowerCase();
+            items = items.filter(it => it.name.toLowerCase().includes(q));
+          }
+          if (activeDiscrepancyTypeFilter !== 'ALL') {
+            items = items.filter(it => it.discrepancy_type === activeDiscrepancyTypeFilter);
+          }
+          if (activeDiscrepancyPlatformFilter !== 'all') {
+            const p = activeDiscrepancyPlatformFilter;
+            items = items.filter(it => it.platforms[p] && (it.platforms[p].available || it.platforms[p].status === 'CANDIDATE_FOUND'));
+          }
+          resData = {
+            success: true,
+            summary: outletData.summary,
+            items: items
+          };
+        }
+
+        // Rule 1: Exclude menu that is available on all 3 platforms from discrepancy list
+        discrepancyList = (resData.items || []).filter(item => {
+          return item.platform_count < 3 || item.discrepancy_type === 'NAME_MISMATCH';
+        });
+
+        discrepancySummary = resData.summary || {
+          total_discrepancies: discrepancyList.length,
+          one_platform_count: 0,
+          two_platforms_count: 0,
+          name_mismatch_count: 0
+        };
+
+        renderDiscrepancySummary();
+
+        if (activeTab === 'discrepancy') {
+          renderDiscrepancyCards(document.getElementById('itemListContainer'));
+        }
+      } catch (err) {
+        console.error('Fetch discrepancy error:', err);
+      }
+    }
+
+    function renderDiscrepancySummary() {
+      if (!discrepancySummary) return;
+      const s = discrepancySummary;
+      const totalEl = document.getElementById('statDiscrepancyTotal');
+      const oneEl = document.getElementById('statDiscrepancyOne');
+      const twoEl = document.getElementById('statDiscrepancyTwo');
+      const misEl = document.getElementById('statDiscrepancyMismatch');
+      const headerBadge = document.getElementById('badgeDiscrepancyHeader');
+
+      if (totalEl) totalEl.innerText = s.total_discrepancies;
+      if (oneEl) oneEl.innerText = s.one_platform_count;
+      if (twoEl) twoEl.innerText = s.two_platforms_count;
+      if (misEl) misEl.innerText = s.name_mismatch_count;
+      if (headerBadge) headerBadge.innerText = s.total_discrepancies;
+
+      const chipAll = document.getElementById('discChipAllCount');
+      const chipOne = document.getElementById('discChipOneCount');
+      const chipTwo = document.getElementById('discChipTwoCount');
+      const chipMis = document.getElementById('discChipMismatchCount');
+      if (chipAll) chipAll.innerText = s.total_discrepancies;
+      if (chipOne) chipOne.innerText = s.one_platform_count;
+      if (chipTwo) chipTwo.innerText = s.two_platforms_count;
+      if (chipMis) chipMis.innerText = s.name_mismatch_count;
+    }
+
+    function renderDiscrepancyCards(container) {
+      if (!container) return;
+      if (discrepancyList.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-5 bg-white rounded-3 border">
+            <i class="bi bi-check2-circle text-success fs-1"></i>
+            <div class="fw-bold mt-2" style="font-size: 14px;">Semua Menu Sinkron Sempurna</div>
+            <div class="text-muted small mt-1">Tidak ada ketidaksinkronan katalog untuk filter atau outlet ini.</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = discrepancyList.map(item => {
+        const isReviewed = !!reviewedDiscrepancies[item.id];
+        const isExpanded = !!expandedDiscrepancyMap[item.id];
+        const gofood = item.platforms.gofood;
+        const grabfood = item.platforms.grabfood;
+        const shopeefood = item.platforms.shopeefood;
+
+        let badgeTypeClass = 'status-PARTIAL';
+        if (item.discrepancy_type === 'ONE_PLATFORM') {
+          badgeTypeClass = 'status-OFF';
+        } else if (item.discrepancy_type === 'NAME_MISMATCH') {
+          badgeTypeClass = 'status-PARTIAL';
+        }
+
+        const onlinePrice = (gofood && gofood.price) || (grabfood && grabfood.price) || (shopeefood && shopeefood.price) || 27000;
+
+        return `
+          <div class="item-card mb-3">
+            <div class="item-top-row">
+              <div class="item-info-col">
+                <div class="item-name-heading d-flex align-items-center flex-wrap gap-2">
+                  <span>${item.name}</span>
+                  ${isReviewed ? '<span class="badge-auto-tag bg-success text-white">Sudah Diperiksa</span>' : ''}
+                </div>
+                <div class="item-meta-outlet">${item.outlet_name}</div>
+                <div class="item-meta-online-price">Online: Rp ${onlinePrice.toLocaleString('id-ID')}</div>
+
+                ${item.candidates && item.candidates.length > 0 ? `
+                  <div class="mt-1">
+                    <span class="chip-warning-text">
+                      <i class="bi bi-exclamation-triangle-fill"></i> Ada kandidat di ${item.candidates[0].platform_name} (${item.candidates[0].similarity_score}% mirip)
+                    </span>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="item-actions-col">
+                <div class="price-box">
+                  <span class="rp-prefix">Saluran</span>${item.platform_count}/3
+                </div>
+
+                <span class="status-badge-pill ${badgeTypeClass}" style="font-size: 11px;">${item.discrepancy_label}</span>
+
+                <button type="button" class="btn btn-sm btn-outline-danger fw-bold px-2 py-1" style="font-size: 11px; border-radius: 6px; height: 26px; display: inline-flex; align-items: center; gap: 4px;" onclick="openDiscrepancyDetail(${item.id})">
+                  <i class="bi bi-search"></i> Detail
+                </button>
+              </div>
+            </div>
+
+            <!-- Drawer Trigger: Detail 3 Saluran (Identik dengan Menu Card) -->
+            <div class="channel-expand-trigger" onclick="toggleDiscrepancyExpand(${item.id})">
+              <i class="bi bi-sliders"></i>
+              <span>${isExpanded ? 'Tutup Kontrol Saluran OFD' : `Lihat Kontrol 3 Saluran OFD (${item.discrepancy_label})`}</span>
+            </div>
+
+            <!-- Expandable Platform Box (Identik dengan channels-subcard-box) -->
+            ${isExpanded ? `
+              <div class="channels-subcard-box">
+                <div class="channels-subcard-header">
+                  <span><i class="bi bi-sliders me-1"></i> Rincian Status Saluran (${item.name})</span>
+                  <div class="channel-quick-actions">
+                    <button class="btn-quick-micro" style="color: var(--gray-700);" onclick="openDiscrepancyDetail(${item.id})">Analisis Lengkap</button>
+                  </div>
+                </div>
+
+                <!-- GoFood Sub-row -->
+                <div class="channel-sub-row">
+                  <div class="channel-brand-badge">
+                    <span class="brand-dot-indicator" style="background-color: var(--primary-red);"></span>
+                    <div>
+                      <div class="channel-brand-title">GoFood</div>
+                      <div class="channel-sub-meta">
+                        ${gofood && gofood.available ? 'Rp ' + (gofood.price || onlinePrice).toLocaleString('id-ID') : (gofood && gofood.reason ? gofood.reason : 'Menu tidak terdaftar')}
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    ${renderPlatformTag('GoFood', '#E2211C', gofood)}
+                  </div>
+                </div>
+
+                <!-- GrabFood Sub-row -->
+                <div class="channel-sub-row">
+                  <div class="channel-brand-badge">
+                    <span class="brand-dot-indicator" style="background-color: var(--green-main);"></span>
+                    <div>
+                      <div class="channel-brand-title">GrabFood</div>
+                      <div class="channel-sub-meta">
+                        ${grabfood && grabfood.available ? 'Rp ' + (grabfood.price || onlinePrice).toLocaleString('id-ID') : (grabfood && grabfood.reason ? grabfood.reason : 'Menu tidak terdaftar')}
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    ${renderPlatformTag('GrabFood', '#00B14F', grabfood)}
+                  </div>
+                </div>
+
+                <!-- ShopeeFood Sub-row -->
+                <div class="channel-sub-row">
+                  <div class="channel-brand-badge">
+                    <span class="brand-dot-indicator" style="background-color: var(--orange-main);"></span>
+                    <div>
+                      <div class="channel-brand-title">ShopeeFood</div>
+                      <div class="channel-sub-meta">
+                        ${shopeefood && shopeefood.available ? 'Rp ' + (shopeefood.price || onlinePrice).toLocaleString('id-ID') : (shopeefood && shopeefood.reason ? shopeefood.reason : 'Menu tidak terdaftar')}
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    ${renderPlatformTag('ShopeeFood', '#EE4D2D', shopeefood)}
+                  </div>
+                </div>
+
+                <!-- Candidate Mismatch Warning (Requirement #6: Never auto-merge) -->
+                ${item.candidates && item.candidates.length > 0 ? `
+                  <div class="candidate-mismatch-box">
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                      <strong><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i> Kandidat di ${item.candidates[0].platform_name}: "${item.candidates[0].candidate_name}"</strong>
+                      <span class="badge bg-warning text-dark" style="font-size: 9.5px;">${item.candidates[0].similarity_score}% Mirip</span>
+                    </div>
+                    <div>${item.candidates[0].note}</div>
+                  </div>
+                ` : ''}
+
+              </div>
+            ` : ''}
+
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleDiscrepancyExpand(id) {
+      expandedDiscrepancyMap[id] = !expandedDiscrepancyMap[id];
+      renderContent();
+    }
+
+    function renderPlatformTag(platName, color, p) {
+      if (!p) {
+        return `<span class="plat-avail-tag tag-unavail"><span class="chip-dot" style="background-color: ${color};"></span> ${platName}: <i class="bi bi-x-circle-fill"></i> Tidak Ada</span>`;
+      }
+      if (p.status === 'CANDIDATE_FOUND') {
+        return `<span class="plat-avail-tag tag-check"><span class="chip-dot" style="background-color: ${color};"></span> ${platName}: <i class="bi bi-question-circle-fill"></i> Perlu Diperiksa</span>`;
+      }
+      if (p.available) {
+        const priceStr = p.price ? ` (Rp ${(p.price / 1000).toFixed(0)}k)` : '';
+        return `<span class="plat-avail-tag tag-avail"><span class="chip-dot" style="background-color: ${color};"></span> ${platName}: <i class="bi bi-check-circle-fill"></i> Ada${priceStr}</span>`;
+      }
+      return `<span class="plat-avail-tag tag-unavail"><span class="chip-dot" style="background-color: ${color};"></span> ${platName}: <i class="bi bi-x-circle-fill"></i> Tidak Ada</span>`;
+    }
+
+    function openDiscrepancyDetail(id) {
+      currentDetailItemId = id;
+      const item = discrepancyList.find(it => it.id === id);
+      if (!item) return;
+
+      const isReviewed = !!reviewedDiscrepancies[id];
+      const modalBody = document.getElementById('discrepancyModalBody');
+      const timestampEl = document.getElementById('modalSyncTimestamp');
+      const toggleBtn = document.getElementById('btnToggleReviewed');
+
+      if (timestampEl) {
+        timestampEl.innerHTML = `<i class="bi bi-clock-history me-1"></i> Sinkronisasi terakhir: ${item.last_sync} (Pemeriksaan otomatis)`;
+      }
+
+      if (toggleBtn) {
+        if (isReviewed) {
+          toggleBtn.className = 'btn btn-sm btn-outline-success fw-bold px-3';
+          toggleBtn.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i> Sudah Diperiksa (Batal)';
+        } else {
+          toggleBtn.className = 'btn btn-sm btn-danger fw-bold px-3';
+          toggleBtn.innerHTML = '<i class="bi bi-check2-circle me-1"></i> Tandai Sudah Diperiksa';
+        }
+      }
+
+      let badgeBg = 'bg-primary-subtle text-primary border border-primary-subtle';
+      if (item.discrepancy_type === 'ONE_PLATFORM') badgeBg = 'bg-danger-subtle text-danger border border-danger-subtle';
+      if (item.discrepancy_type === 'NAME_MISMATCH') badgeBg = 'bg-warning-subtle text-warning-emphasis border border-warning-subtle';
+
+      modalBody.innerHTML = `
+        <!-- Item Overview Header -->
+        <div class="p-3 bg-light rounded-3 border mb-3">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h5 class="fw-bold mb-1 text-dark">${item.name}</h5>
+              <div class="text-muted small">
+                <i class="bi bi-shop me-1"></i> Outlet: <strong>${item.outlet_name}</strong> &bull;
+                <span class="badge ${badgeBg} ms-1">${item.discrepancy_label}</span>
+              </div>
+            </div>
+            <div class="text-end">
+              <span class="badge bg-secondary-subtle text-secondary border px-2 py-1" style="font-size: 11px;">
+                ${item.platform_count} dari 3 Platform
+              </span>
+              <div class="mt-1" id="modalReviewedBadge">
+                ${isReviewed ? '<span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-check-circle-fill me-1"></i>Telah Ditinjau Owner</span>' : '<span class="badge bg-secondary-subtle text-muted border">Belum Ditinjau</span>'}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Platform Breakdown (Found vs Not Found) -->
+        <div class="mb-3">
+          <div class="fw-bold small text-dark mb-2">
+            <i class="bi bi-diagram-3 me-1 text-danger"></i> Rincian Ketersediaan Katalog Lintas Platform:
+          </div>
+          <div class="d-flex flex-column gap-2">
+            ${renderPlatformModalRow('GoFood', '#E2211C', item.platforms.gofood)}
+            ${renderPlatformModalRow('GrabFood', '#00B14F', item.platforms.grabfood)}
+            ${renderPlatformModalRow('ShopeeFood', '#EE4D2D', item.platforms.shopeefood)}
+          </div>
+        </div>
+
+        <!-- Section: Candidate Mismatch (Requirement #6: Never auto-merge) -->
+        ${item.candidates && item.candidates.length > 0 ? `
+          <div class="candidate-mismatch-box mb-3 p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <div class="fw-bold text-dark">
+                <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i> Kandidat Menu Serupa (Nama Berbeda)
+              </div>
+              <span class="badge bg-warning text-dark">Kemiripan ${item.candidates[0].similarity_score}%</span>
+            </div>
+            <div class="small mb-2">
+              Ditemukan item di katalog <strong>${item.candidates[0].platform_name}</strong> dengan nama:
+              <div class="p-2 bg-white rounded border mt-1">
+                <span class="fw-bold text-dark">"${item.candidates[0].candidate_name}"</span> &bull; Harga: Rp ${(item.candidates[0].candidate_price || 0).toLocaleString('id-ID')}
+              </div>
+            </div>
+            <div class="alert alert-warning py-2 px-3 small mb-0 border-0" style="font-size: 11px; line-height: 1.4;">
+              <i class="bi bi-shield-exclamation me-1"></i> <strong>Pemberitahuan Sistem:</strong> Menu ini tidak digabungkan otomatis untuk menjaga konsistensi data. Pastikan apakah ini menu yang sama atau resep berbeda sebelum mengubah di portal merchant ${item.candidates[0].platform_name}.
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Section: Owner Guidance -->
+        <div class="p-2 rounded bg-light small text-muted border">
+          <div class="d-flex align-items-center gap-1 mb-1">
+            <i class="bi bi-lightbulb text-warning"></i>
+            <strong class="text-dark">Rekomendasi Tindakan:</strong>
+          </div>
+          ${item.platform_count === 1 ? 'Menu hanya terdaftar di 1 platform. Buat menu baru di 2 platform lainnya agar penjualan dapat maksimal di seluruh saluran online.' : ''}
+          ${item.platform_count === 2 ? 'Menu belum ada di salah satu platform. Tambahkan menu ini ke platform yang bertanda "Tidak Ada" untuk memastikan katalog lengkap.' : ''}
+          ${item.discrepancy_type === 'NAME_MISMATCH' ? 'Samakan nama menu di ketiga platform agar pembukuan dan stok terpusat tidak membingungkan staf kasir/dapur.' : ''}
+        </div>
+      `;
+
+      bsDiscrepancyModal.show();
+    }
+
+    function renderPlatformModalRow(platName, color, p) {
+      if (!p || !p.available) {
+        const isCandidate = p && p.status === 'CANDIDATE_FOUND';
+        return `
+          <div class="p-2 rounded border d-flex justify-content-between align-items-center" style="background-color: ${isCandidate ? '#FFFDF0' : '#FFF5F5'}; border-color: ${isCandidate ? '#FDE68A' : '#FECACA'} !important;">
+            <div class="d-flex align-items-center gap-2">
+              <span class="chip-dot" style="background-color: ${color}; width: 10px; height: 10px; border-radius: 50%;"></span>
+              <div>
+                <div class="fw-bold text-dark" style="font-size: 13px;">${platName}</div>
+                <div class="small text-danger" style="font-size: 11px;">
+                  ${isCandidate ? 'Nama persis tidak ditemukan (ada kandidat serupa)' : (p && p.reason ? p.reason : 'Menu tidak terdaftar di katalog ' + platName)}
+                </div>
+              </div>
+            </div>
+            <div>
+              ${isCandidate ?
+            '<span class="badge bg-warning text-dark py-1 px-2" style="font-size: 11px;"><i class="bi bi-question-circle-fill me-1"></i>Perlu Diperiksa</span>' :
+            '<span class="badge bg-danger text-white py-1 px-2" style="font-size: 11px;"><i class="bi bi-x-circle-fill me-1"></i>Tidak Ada</span>'
+          }
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="p-2 rounded border d-flex justify-content-between align-items-center bg-white">
+          <div class="d-flex align-items-center gap-2">
+            <span class="chip-dot" style="background-color: ${color}; width: 10px; height: 10px; border-radius: 50%;"></span>
+            <div>
+              <div class="fw-bold text-dark" style="font-size: 13px;">${platName}</div>
+              <div class="small text-muted" style="font-size: 11px;">
+                Nama di platform: <strong>"${p.name}"</strong> &bull; Rp ${(p.price || 0).toLocaleString('id-ID')} &bull; Status: <span class="text-success fw-bold">${p.status}</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="badge bg-success-subtle text-success border border-success-subtle py-1 px-2" style="font-size: 11px;">
+              <i class="bi bi-check-circle-fill me-1"></i>Ada / Tersedia
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleReviewedStatus() {
+      if (!currentDetailItemId) return;
+      reviewedDiscrepancies[currentDetailItemId] = !reviewedDiscrepancies[currentDetailItemId];
+      openDiscrepancyDetail(currentDetailItemId);
+      if (activeTab === 'discrepancy') {
+        renderDiscrepancyCards(document.getElementById('itemListContainer'));
+      }
+    }
+
+    function handleDiscrepancySearch(val) {
+      discrepancySearchQuery = val.trim();
+      fetchDiscrepancyData();
+    }
+
+    function setDiscrepancyFilter(type, el) {
+      activeDiscrepancyTypeFilter = type;
+      document.querySelectorAll('#discrepancyControls .discrepancy-stat-box').forEach(c => {
+        c.style.borderColor = 'var(--gray-200)';
+        c.style.boxShadow = 'none';
+      });
+      if (el) {
+        el.style.borderColor = 'var(--primary-red)';
+        el.style.boxShadow = '0 0 0 2px rgba(226,33,28,0.15)';
+      }
+      fetchDiscrepancyData();
+    }
+
+    function setDiscrepancyPlatformFilter(platform, el) {
+      activeDiscrepancyPlatformFilter = platform;
+      document.querySelectorAll('#discrepancyControls .platform-chip').forEach(p => {
+        p.className = 'platform-chip';
+      });
+      if (platform === 'all') el.classList.add('active-all');
+      else if (platform === 'gofood') el.classList.add('active-gofood');
+      else if (platform === 'grabfood') el.classList.add('active-grabfood');
+      else if (platform === 'shopeefood') el.classList.add('active-shopeefood');
+      fetchDiscrepancyData();
+    }
+
+    function renderMenuCards(container) {
+      if (menuList.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-5 bg-white rounded-3 border">
+            <i class="bi bi-search text-muted fs-4"></i>
+            <div class="fw-bold mt-2" style="font-size: 13px;">Tidak ada menu ditemukan</div>
+            <div class="text-muted small">Coba ubah kata kunci atau filter status.</div>
+          </div>
+        `;
+        return;
+      }
+
+      const isSpecificPlatform = activePlatformFilter && activePlatformFilter !== 'all';
+      const platformLabel = activePlatformFilter === 'gofood' ? 'GoFood' : (activePlatformFilter === 'grabfood' ? 'GrabFood' : 'ShopeeFood');
+
+      container.innerHTML = menuList.map(item => {
+        const currentListing = isSpecificPlatform
+          ? (item.listings || []).find(l => l.platform === activePlatformFilter)
+          : null;
+
+        const cardStatus = currentListing ? currentListing.status : item.aggregate_status;
+        const isOn = cardStatus === 'ON';
+        const isOff = cardStatus === 'OFF';
+        const isPartial = !isSpecificPlatform && cardStatus === 'PARTIAL';
+        const isExpanded = !!expandedMap[item.id];
+
+        const gofood = item.listings.find(l => l.platform === 'gofood') || { status: 'ON' };
+        const grabfood = item.listings.find(l => l.platform === 'grabfood') || { status: 'ON' };
+        const shopeefood = item.listings.find(l => l.platform === 'shopeefood') || { status: 'ON' };
+
+        return `
+          <div class="item-card ${isOff ? 'is-off' : ''}">
+            <div class="item-top-row">
+              <div class="item-info-col">
+                <div class="item-name-heading">
+                  <span>${item.name}</span>
+                  ${item.id === 2 || item.id === 4 ? '<span class="badge-auto-tag">Auto</span>' : ''}
+                </div>
+                <div class="item-meta-outlet">${item.outlet_name}</div>
+                <div class="item-meta-online-price">Online: Rp ${(currentListing ? (currentListing.price || item.price_online) : (item.price_online || 0)).toLocaleString('id-ID')}</div>
+
+                ${item.has_mandatory_warning ? `
+                  <div>
+                    <span class="chip-warning-text">
+                      <i class="bi bi-exclamation-triangle-fill"></i> ${item.warning_modifier_group} nonaktif
+                    </span>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="item-actions-col">
+                <div class="price-box">
+                  <span class="rp-prefix">Rp</span>${(((currentListing ? (currentListing.price || item.price_online) : (item.price_offline || item.price_online)) || 0) / 1000).toFixed(3)}
+                </div>
+
+                <span class="status-badge-pill status-${cardStatus}">${cardStatus}</span>
+
+                <!-- Modern ON/OFF Toggle Switch -->
+                <label class="modern-toggle-switch" title="Ubah status ${isSpecificPlatform ? platformLabel : 'ON/OFF'} ${item.name}">
+                  <input type="checkbox" id="switch-menu-${item.id}" ${isOn || isPartial ? 'checked' : ''} 
+                    onchange="${isSpecificPlatform
+            ? `handleChannelToggleSwitch(${item.id}, '${activePlatformFilter}', this.checked, '${item.name.replace(/'/g, "\\'")}')`
+            : `handleMainToggleSwitch(${item.id}, this.checked, '${item.name.replace(/'/g, "\\'")}')`}">
+                  <span class="toggle-slider ${isPartial ? 'is-partial' : ''}"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Drawer Trigger: HANYA TAMPIL JIKA 'SEMUA SALURAN' DIPILIH -->
+            ${!isSpecificPlatform ? `
+              <div class="channel-expand-trigger" onclick="toggleRowExpand(${item.id})">
+                <i class="bi bi-sliders"></i>
+                <span>${isExpanded ? 'Tutup Kontrol Saluran OFD' : `Lihat Kontrol 3 Saluran OFD (${item.aggregate_status})`}</span>
+              </div>
+
+              <!-- Expandable Platform Box (Exact Image 2 Style) -->
+              ${isExpanded ? `
+                <div class="channels-subcard-box">
+                  <div class="channels-subcard-header">
+                    <span><i class="bi bi-sliders me-1"></i> Kontrol Saluran (${item.name})</span>
+                    <div class="channel-quick-actions">
+                      <button class="btn-quick-micro btn-quick-on" onclick="directPlatformToggle(${item.id}, 'all', 'ON')">Nyalakan Semua</button>
+                      <button class="btn-quick-micro btn-quick-off" onclick="directPlatformToggle(${item.id}, 'all', 'OFF')">Matikan Semua</button>
+                    </div>
+                  </div>
+
+                  <!-- GoFood Sub-row with Toggle Switch -->
+                  <div class="channel-sub-row">
+                    <div class="channel-brand-badge">
+                      <span class="brand-dot-indicator" style="background-color: var(--primary-red);"></span>
+                      <div>
+                        <div class="channel-brand-title">GoFood</div>
+                        <div class="channel-sub-meta">Rp ${(gofood.price || item.price_online).toLocaleString('id-ID')}</div>
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="status-badge-pill status-${gofood.status}" style="font-size: 10px; padding: 2px 6px;">${gofood.status}</span>
+                      <label class="modern-toggle-switch">
+                        <input type="checkbox" id="switch-channel-${item.id}-gofood" ${gofood.status === 'ON' ? 'checked' : ''}
+                          onchange="handleChannelToggleSwitch(${item.id}, 'gofood', this.checked, '${item.name}')">
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- GrabFood Sub-row with Toggle Switch -->
+                  <div class="channel-sub-row">
+                    <div class="channel-brand-badge">
+                      <span class="brand-dot-indicator" style="background-color: var(--green-main);"></span>
+                      <div>
+                        <div class="channel-brand-title">GrabFood</div>
+                        <div class="channel-sub-meta">Rp ${(grabfood.price || item.price_online).toLocaleString('id-ID')}</div>
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="status-badge-pill status-${grabfood.status}" style="font-size: 10px; padding: 2px 6px;">${grabfood.status}</span>
+                      <label class="modern-toggle-switch">
+                        <input type="checkbox" id="switch-channel-${item.id}-grabfood" ${grabfood.status === 'ON' ? 'checked' : ''}
+                          onchange="handleChannelToggleSwitch(${item.id}, 'grabfood', this.checked, '${item.name}')">
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- ShopeeFood Sub-row with Toggle Switch -->
+                  <div class="channel-sub-row">
+                    <div class="channel-brand-badge">
+                      <span class="brand-dot-indicator" style="background-color: var(--orange-main);"></span>
+                      <div>
+                        <div class="channel-brand-title">ShopeeFood</div>
+                        <div class="channel-sub-meta">Rp ${(shopeefood.price || item.price_online).toLocaleString('id-ID')}</div>
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="status-badge-pill status-${shopeefood.status}" style="font-size: 10px; padding: 2px 6px;">${shopeefood.status}</span>
+                      <label class="modern-toggle-switch">
+                        <input type="checkbox" id="switch-channel-${item.id}-shopeefood" ${shopeefood.status === 'ON' ? 'checked' : ''}
+                          onchange="handleChannelToggleSwitch(${item.id}, 'shopeefood', this.checked, '${item.name}')">
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                </div>
+              ` : ''}
+            ` : ''}
+
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getModPlatformBadgeHtml(badge, type, customTitle = '') {
+      if (!badge) return '';
+      let cls = 'ofd-multi';
+      if (type === 'gofood') cls = 'ofd-gofood';
+      else if (type === 'grabfood' || type === 'grab') cls = 'ofd-grab';
+      else if (type === 'shopeefood' || type === 'shopee') cls = 'ofd-shopee';
+      const titleAttr = customTitle ? `title="${customTitle}"` : `title="Saluran: ${badge}"`;
+      return `<span class="ofd-badge ${cls}" style="font-size: 10px; padding: 2px 7px;" ${titleAttr}><span class="ofd-dot"></span><span>${badge}</span></span>`;
+    }
+
+    function renderModifierCards(container) {
+      if (modifierList.length === 0) {
+        container.innerHTML = '<div class="text-center py-5 bg-white rounded-3 border">Tidak ada grup variasi / modifier yang cocok.</div>';
+        return;
+      }
+
+      const isSpecificPlatform = activePlatformFilter && activePlatformFilter !== 'all';
+      const platformLabel = getPlatformDisplayName(activePlatformFilter);
+
+      container.innerHTML = modifierList.map(group => {
+        const isExpanded = !!expandedModGroupMap[group.id];
+        const allOn = group.active_options === group.total_options;
+        const allOff = group.active_options === 0;
+        const groupStatus = group.group_status || (allOn ? 'ON' : (allOff ? 'OFF' : 'PARTIAL'));
+        const isMandatoryBroken = (group.is_mandatory == 1) && allOff;
+        const connectedNames = (group.connected_menus || []).map(m => m.name).join(', ') || 'Semua Menu';
+
+        return `
+          <div class="item-card ${allOff ? 'is-off' : ''}">
+            <div class="item-top-row">
+              <div class="item-info-col">
+                <div class="item-name-heading d-flex align-items-center flex-wrap gap-2">
+                  <span>${group.name}</span>
+                  ${getModPlatformBadgeHtml(group.platform_badge, group.platform_badge_type, `Saluran Grup: ${group.platform_badge}`)}
+                </div>
+                <div class="item-meta-outlet">${group.outlet_name}</div>
+              </div>
+
+              <div class="item-actions-col">
+                <div class="price-box">
+                  <span class="rp-prefix">Opsi</span>${group.active_options}/${group.total_options}
+                </div>
+
+                <span class="status-badge-pill status-${groupStatus}">${groupStatus}</span>
+
+                <!-- Modern ON/OFF Toggle Switch for Group -->
+                <label class="modern-toggle-switch" title="Ubah status grup ${group.name}">
+                  <input type="checkbox" id="switch-modgroup-${group.id}" ${groupStatus === 'ON' || groupStatus === 'PARTIAL' ? 'checked' : ''} 
+                    onchange="handleModifierGroupToggleSwitch(${group.id}, this.checked, '${group.name.replace(/'/g, "\\'")}')">
+                  <span class="toggle-slider ${groupStatus === 'PARTIAL' ? 'is-partial' : ''}"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Drawer Trigger: Detail Opsi Variasi -->
+            <div class="channel-expand-trigger" onclick="toggleModGroupExpand(${group.id})">
+              <i class="bi bi-sliders"></i>
+              <span>${isExpanded ? 'Tutup Pilihan Variasi & Saluran' : `Lihat Kontrol ${group.total_options} Pilihan Variasi (${groupStatus})`}</span>
+              <i class="bi ${isExpanded ? 'bi-chevron-up' : 'bi-chevron-down'}" style="font-size: 11px;"></i>
+            </div>
+
+            <!-- Expandable Options Box -->
+            ${isExpanded ? `
+              <div class="channels-subcard-box">
+                <div class="channels-subcard-header d-flex align-items-center justify-content-between">
+                  <span><i class="bi bi-sliders me-1"></i> Pilihan Variasi ${isSpecificPlatform ? `(${platformLabel})` : `(Multisaluran OFD)`}</span>
+                  <span class="badge bg-light text-muted border" style="font-size: 11px;">${group.active_options} Aktif dari ${group.total_options} Opsi</span>
+                </div>
+
+                ${(group.options || []).map(opt => {
+          const optListings = opt.listings || [];
+          const curListing = isSpecificPlatform
+            ? optListings.find(l => l.platform === activePlatformFilter)
+            : null;
+          const optStatus = curListing ? curListing.status : (opt.aggregate_status || opt.status);
+          const optPrice = curListing ? (curListing.price !== null ? curListing.price : opt.price) : (opt.price || 0);
+          const optDisplayName = (curListing && curListing.custom_name) ? curListing.custom_name : opt.name;
+          const isOptExpanded = !!expandedModOptionMap[opt.id];
+
+          return `
+                    <div class="channel-sub-row flex-column align-items-stretch" style="border-bottom: 1px solid #f1f5f9; padding: 10px 0;">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <div class="channel-brand-badge flex-grow-1">
+                          <span class="brand-dot-indicator" style="background-color: ${optStatus === 'ON' ? 'var(--green-main)' : 'var(--primary-red)'};"></span>
+                          <div>
+                            <div class="d-flex align-items-center flex-wrap gap-2">
+                              <span class="channel-brand-title fw-semibold text-dark" style="font-size: 13px;">${optDisplayName}</span>
+                              ${getModPlatformBadgeHtml(opt.platform_badge, opt.platform_badge_type)}
+                              ${isSpecificPlatform && optDisplayName !== opt.name ? `
+                                <span class="badge bg-light text-muted border" style="font-size: 10px; padding: 1px 5px;">
+                                  Katalog: ${opt.name}
+                                </span>
+                              ` : ''}
+                            </div>
+                            <div class="channel-sub-meta text-muted" style="font-size: 11.5px; margin-top: 2px;">
+                              Rp ${(optPrice || 0).toLocaleString('id-ID')}
+                              ${!isSpecificPlatform && optListings.length > 1 ? `
+                                • <a href="javascript:void(0)" onclick="toggleModOptionExpand(${opt.id})" class="text-primary text-decoration-none fw-medium" style="font-size: 11px;">
+                                  <i class="bi bi-sliders2 me-0.5"></i>${isOptExpanded ? 'Tutup Saluran' : `Atur ${optListings.length} Saluran OFD`}
+                                  <i class="bi ${isOptExpanded ? 'bi-chevron-up' : 'bi-chevron-down'} ms-0.5" style="font-size: 9px;"></i>
+                                </a>
+                              ` : ''}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                          <span class="status-badge-pill status-${optStatus}" style="font-size: 10px; padding: 2px 6px;">${optStatus}</span>
+                          <label class="modern-toggle-switch">
+                            <input type="checkbox" id="switch-opt-${opt.id}" ${optStatus === 'ON' ? 'checked' : ''}
+                              onchange="handleModifierOptionToggleSwitch(${opt.id}, '${activePlatformFilter}', this.checked)">
+                            <span class="toggle-slider ${optStatus === 'PARTIAL' ? 'is-partial' : ''}"></span>
+                          </label>
+                        </div>
+                      </div>
+
+                      ${!isSpecificPlatform && isOptExpanded && optListings.length > 1 ? `
+                        <div class="mt-2 pt-2 border-top" style="border-color: #f1f5f9; padding-left: 18px; background: #f8fafc; border-radius: 6px; padding: 8px 12px;">
+                          <div class="text-muted fw-bold mb-1.5" style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.3px;">Kontrol Saluran OFD (${opt.name})</div>
+                          ${optListings.map(l => {
+            let pCls = 'multi';
+            if (l.platform.startsWith('go')) pCls = 'gofood';
+            else if (l.platform.startsWith('grab')) pCls = 'grab';
+            else if (l.platform.startsWith('shopee')) pCls = 'shopee';
+            return `
+                              <div class="d-flex align-items-center justify-content-between py-1.5 border-bottom last-border-0" style="border-color: #edf2f7;">
+                                <div class="d-flex align-items-center gap-2">
+                                  <span class="ofd-badge ofd-${pCls}" style="font-size: 9.5px; padding: 1px 6px;">
+                                    <span class="ofd-dot"></span><span>${l.platform_name || l.platform}</span>
+                                  </span>
+                                  <span class="text-dark" style="font-size: 12px;">${l.custom_name || opt.name}</span>
+                                  <span class="text-muted" style="font-size: 11px;">(Rp ${(l.price || 0).toLocaleString('id-ID')})</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                  <span class="status-badge-pill status-${l.status}" style="font-size: 9px; padding: 1px 5px;">${l.status}</span>
+                                  <label class="modern-toggle-switch" style="transform: scale(0.85); transform-origin: right center;">
+                                    <input type="checkbox" id="switch-opt-chan-${opt.id}-${l.platform}" ${l.status === 'ON' ? 'checked' : ''}
+                                      onchange="handleModifierOptionChannelToggle(${opt.id}, '${l.platform}', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                  </label>
+                                </div>
+                              </div>
+                            `;
+          }).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+        }).join('')}
+              </div>
+            ` : ''}
+
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleModGroupExpand(id) {
+      expandedModGroupMap[id] = !expandedModGroupMap[id];
+      renderContent();
+    }
+
+    function toggleModOptionExpand(optId) {
+      expandedModOptionMap[optId] = !expandedModOptionMap[optId];
+      renderContent();
+    }
+
+    async function directModGroupToggle(groupId, status) {
+      const group = modifierList.find(g => g.id === groupId);
+      if (!group) return;
+      for (const opt of group.options) {
+        const curOptStatus = (activePlatformFilter && activePlatformFilter !== 'all')
+          ? (opt.platform_status || opt.status)
+          : (opt.aggregate_status || opt.status);
+        if (curOptStatus !== status) {
+          await toggleModifierOption(opt.id, status, activePlatformFilter, true, true);
+        }
+      }
+      await fetchData();
+      showToast(`Grup modifier "${group.name}" berhasil diubah menjadi ${status}.`, 'success');
+    }
+
+    function handleModifierGroupToggleSwitch(groupId, isChecked, groupName) {
+      directModGroupToggle(groupId, isChecked ? 'ON' : 'OFF');
+    }
+
+    function handleModifierToggleSwitch(optionId, isChecked) {
+      const targetStatus = isChecked ? 'ON' : 'OFF';
+      toggleModifierOption(optionId, targetStatus, activePlatformFilter);
+    }
+
+    function handleModifierOptionToggleSwitch(optionId, platform, isChecked) {
+      const targetStatus = isChecked ? 'ON' : 'OFF';
+      toggleModifierOption(optionId, targetStatus, platform || 'all');
+    }
+
+    function handleModifierOptionChannelToggle(optionId, platform, isChecked) {
+      const targetStatus = isChecked ? 'ON' : 'OFF';
+      toggleModifierOption(optionId, targetStatus, platform);
+    }
+
+    // Toggle Switch Handlers
+    let onCancelCallback = null;
+
+    function handleMainToggleSwitch(menuId, isChecked, menuName) {
+      const targetStatus = isChecked ? 'ON' : 'OFF';
+      directPlatformToggle(menuId, 'all', targetStatus).then(ok => {
+        if (!ok) {
+          const cb = document.getElementById(`switch-menu-${menuId}`);
+          if (cb) cb.checked = !isChecked;
+        }
+      });
+    }
+
+    function handleChannelToggleSwitch(menuId, platform, isChecked, menuName) {
+      const targetStatus = isChecked ? 'ON' : 'OFF';
+      directPlatformToggle(menuId, platform, targetStatus).then(ok => {
+        if (!ok) {
+          const cb = document.getElementById(`switch-channel-${menuId}-${platform}`);
+          if (cb) cb.checked = !isChecked;
+        }
+      });
+    }
+
+    function handleModifierToggleSwitch(optionId, isChecked) {
+      const targetStatus = isChecked ? 'ON' : 'OFF';
+      toggleModifierOption(optionId, targetStatus);
+    }
+
+    function openTurnOffPrompt(menuId, platform, menuName, channelLabel, onCancel = null) {
+      directPlatformToggle(menuId, platform, 'OFF');
+    }
+
+    async function directPlatformToggle(menuId, platform, status, reason = null, reminderHours = 1) {
+      try {
+        const res = await fetch(`/api/menus/${menuId}/toggle`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            platform: platform,
+            status: status,
+            reason: reason || (status === 'ON' ? 'Diaktifkan kembali dari dashboard' : 'Stok habis'),
+            reminder_hours: reminderHours,
+            actor_name: 'Rian Pratama',
+            actor_type: 'Owner'
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          fetchData();
+        } else {
+          showToast('Gagal: ' + (data.error || 'Terjadi kesalahan'), 'error');
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function toggleModifierOption(optionId, targetStatus, platform = 'all', skipToast = false, skipFetch = false) {
+      try {
+        const res = await fetch(`/api/modifiers/options/${optionId}/toggle`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            status: targetStatus,
+            platform: platform || 'all',
+            reason: null,
+            actor_name: 'Rian Pratama',
+            actor_type: 'Owner'
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          if (!skipToast) {
+            showToast(data.message || `Modifier berhasil diubah ke ${targetStatus}`);
+          }
+          if (!skipFetch) {
+            fetchData();
+          }
+        } else {
+          showToast(data.message || 'Gagal mengubah status modifier', 'danger');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Terjadi kesalahan jaringan.', 'danger');
+      }
+    }
+
+    function openBulkModal() {
+      const sel = document.getElementById('outletSelector');
+      document.getElementById('bulkOutletName').innerText = sel.options[sel.selectedIndex].text;
+      bsBulkModal.show();
+    }
+
+    async function submitBulkAction() {
+      const targetStatus = document.getElementById('bulkTargetAction').value;
+      const reason = document.getElementById('bulkReasonText').value;
+
+      const menuIds = menuList.map(m => m.id);
+      if (menuIds.length === 0) {
+        showToast('Tidak ada menu pada outlet ini.', 'warning');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/menus/bulk-toggle', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            menu_ids: menuIds,
+            outlet_id: selectedOutletId,
+            status: targetStatus,
+            reason: reason,
+            reminder_hours: 1
+          })
+        });
+        const data = await res.json();
+        bsBulkModal.hide();
+        if (data.success) {
+          showToast(`Aksi Massal Berhasil! ${data.total_updated} menu diubah menjadi ${targetStatus}.`, 'success');
+          fetchData();
+        } else {
+          showToast('Gagal: ' + data.error, 'error');
+        }
+      } catch (err) {
+        showToast('Gagal: ' + err.message, 'error');
+      }
+    }
+
+    function triggerRefresh() {
+      fetchData();
+      showToast('Sinkronisasi status GoFood, GrabFood, dan ShopeeFood berhasil diperbarui.', 'success');
+    }
+  </script>
+
+  <div id="systemToastContainer" class="system-toast-container"></div>
+</body>
+
+</html>

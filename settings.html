@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodMaster - Pengaturan Sistem & Notifikasi</title>
+  
+  <!-- Bootstrap 5 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    .settings-toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1060;
+    }
+    .settings-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top App Navigation (Identik dengan Gambar Acuan) -->
+  <nav class="app-navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span>FoodMaster</span>
+        <span class="brand-dot"></span>
+      </a>
+
+      <div class="nav-tabs-group">
+        <a href="index.html" class="nav-pill-link"><i class="bi bi-toggle2-on"></i> Menu &amp; Modifier</a>
+      </div>
+
+      <!-- Profile Dropdown Menu (Audit Log, Staff & Settings berada di dalam Profile) -->
+      <div class="dropdown">
+        <button class="profile-dropdown-btn dropdown-toggle" type="button" id="userProfileDropdown"
+          data-bs-toggle="dropdown" aria-expanded="false" title="Menu Profil & Akses Cepat">
+          <i class="bi bi-person-circle text-danger" style="font-size: 19px;"></i>
+          <span class="d-none d-sm-inline fw-semibold text-dark" style="font-size: 13.5px; letter-spacing: -0.2px;">Rian Pratama</span>
+          <span class="profile-role-badge d-none d-md-inline">Owner</span>
+          <i class="bi bi-caret-down-fill text-secondary ms-0.5" style="font-size: 10px; color: #334155;"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end profile-dropdown-menu shadow-sm"
+          aria-labelledby="userProfileDropdown">
+          <li class="dropdown-header-user">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-person-circle text-danger fs-5"></i>
+              <div>
+                <div class="fw-bold text-dark" style="font-size: 13px;">Rian Pratama</div>
+                <div class="text-muted" style="font-size: 11px;">Owner &bull; Waroenk Uwenak</div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <a class="dropdown-item" href="audit-log.html">
+              <i class="bi bi-journal-text text-danger fs-6"></i>
+              <div class="d-flex flex-column">
+                <span class="fw-semibold">Audit Log</span>
+                <small class="text-muted" style="font-size: 10.5px;">Riwayat aktivitas &amp; perubahan stok</small>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="staff-management.html">
+              <i class="bi bi-people text-secondary fs-6"></i>
+              <div class="d-flex flex-column">
+                <span class="fw-semibold">Staff (Wewenang &amp; Tim)</span>
+                <small class="text-muted" style="font-size: 10.5px;">Kelola hak akses &amp; wewenang kasir</small>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item active" href="settings.html">
+              <i class="bi bi-gear text-danger fs-6"></i>
+              <div class="d-flex flex-column">
+                <span class="fw-semibold">Settings (Pengaturan)</span>
+                <small class="text-muted" style="font-size: 10.5px;">Notifikasi WhatsApp &amp; integrasi OFD</small>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Centered App Container (Max Width 680px) -->
+  <div class="app-frame-container">
+
+    <!-- 1. Pemilih Lokasi Outlet & Info Nama Outlet: Terintegrasi dengan LocalStorage -->
+    <div class="outlet-picker-card mb-3">
+      <!-- Baris Atas: Nama Outlet -->
+      <div class="outlet-picker-row pb-2 border-bottom">
+        <div class="outlet-picker-left">
+          <i class="bi bi-shop text-danger"></i>
+          <span class="outlet-picker-label">Nama Outlet:</span>
+        </div>
+        <div class="outlet-name-text">
+          Waroenk Uwenak
+        </div>
+      </div>
+
+      <!-- Baris Bawah: Lokasi Outlet -->
+      <div class="outlet-picker-row">
+        <div class="outlet-picker-left">
+          <i class="bi bi-geo-alt-fill text-danger"></i>
+          <span class="outlet-picker-label">Lokasi Outlet:</span>
+        </div>
+        <div class="outlet-picker-right">
+          <select id="outletSelector" class="outlet-select-input" onchange="handleOutletChange(this.value)">
+            <option value="all">Semua Outlet</option>
+            <option value="Sambikerep">Sambikerep</option>
+            <option value="Gwalk">Gwalk</option>
+            <option value="Northwest">Northwest</option>
+          </select>
+          <i class="bi bi-chevron-down outlet-picker-arrow"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Header Operational Summary Card -->
+    <div class="operational-card mb-3">
+      <div class="op-header-row">
+        <div class="op-counts-text">
+          <span class="fw-bold text-dark">Konfigurasi:</span> <span>3 Saluran Terhubung</span> &bull; 
+          <span class="text-success">WhatsApp Gateway Aktif</span>
+        </div>
+        <div class="live-status-pill">
+          <span class="live-status-dot"></span>
+          <span>Autosave aktif</span>
+        </div>
+      </div>
+
+      <div class="op-progress-track">
+        <div class="op-progress-bar" style="width: 100%;"></div>
+      </div>
+
+      <div class="op-sub-row">
+        <span>API GoFood, GrabFood &amp; ShopeeFood Terverifikasi</span>
+        <span>Sinkronisasi otomatis aktif</span>
+      </div>
+    </div>
+
+    <!-- 3. Setting Card 1: WhatsApp Owner Notifications -->
+    <div class="item-card mb-3">
+      <div class="item-top-row">
+        <div class="item-info-col">
+          <div class="item-name-heading d-flex align-items-center gap-2">
+            <span><i class="bi bi-whatsapp text-success me-1"></i> Notifikasi WhatsApp Owner</span>
+          </div>
+          <div class="item-meta-outlet">Penerima utama: <strong id="ownerNameText">Rian Pratama (Owner)</strong></div>
+          <div class="item-meta-online-price">Nomor terverifikasi: <strong id="ownerPhoneText">+6281234567890</strong></div>
+        </div>
+        <div class="item-actions-col">
+          <span class="status-badge-pill status-ON">AKTIF</span>
+        </div>
+      </div>
+
+      <div class="border-top pt-3 mt-3">
+        <div class="small fw-bold text-dark mb-2">Kirim Notifikasi WhatsApp Otomatis Ketika:</div>
+        
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+          <span class="small text-dark">Staf mengubah status menu/modifier (ON &rarr; OFF)</span>
+          <label class="modern-toggle-switch">
+            <input type="checkbox" id="checkNotifyStatusChange" checked onchange="saveSettingQuick('notify_on_status_change', this.checked ? '1' : '0')">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+          <span class="small text-dark">Terdeteksi perubahan status langsung dari aplikasi OFD</span>
+          <label class="modern-toggle-switch">
+            <input type="checkbox" id="checkNotifyDirectOfd" checked onchange="saveSettingQuick('notify_on_direct_ofd_change', this.checked ? '1' : '0')">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+          <span class="small text-dark">Peringatan risiko modifier wajib semuanya OFF</span>
+          <label class="modern-toggle-switch">
+            <input type="checkbox" id="checkNotifyModifierRisk" checked onchange="saveSettingQuick('notify_on_mandatory_modifier_risk', this.checked ? '1' : '0')">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Setting Card 2: WhatsApp Reminder Cycles -->
+    <div class="item-card mb-3">
+      <div class="item-top-row">
+        <div class="item-info-col">
+          <div class="item-name-heading d-flex align-items-center gap-2">
+            <span><i class="bi bi-clock-history text-primary me-1"></i> Siklus Pengingat Menu OFF</span>
+          </div>
+          <div class="item-meta-outlet">Otomatis dibatalkan begitu menu dinyalakan kembali (ON)</div>
+        </div>
+        <div class="item-actions-col">
+          <span class="status-badge-pill status-ON">STANDAR</span>
+        </div>
+      </div>
+
+      <div class="border-top pt-3 mt-3">
+        <label class="form-label small fw-bold text-dark">Interval Pengulangan Reminder Default</label>
+        <select class="form-select form-select-sm mb-2" id="selectDefaultReminder" onchange="saveSettingQuick('default_reminder_hours', this.value)">
+          <option value="1">Setiap 1 Jam Sekali (Rekomendasi FoodMaster)</option>
+          <option value="2">Setiap 2 Jam Sekali</option>
+          <option value="4">Setiap 4 Jam Sekali</option>
+          <option value="8">Setiap 8 Jam Sekali</option>
+        </select>
+        
+        <div class="small text-muted" style="font-size: 11px;">
+          <i class="bi bi-info-circle me-1"></i> Saat mematikan menu dari dashboard, Anda juga dapat memilih interval khusus untuk menu tersebut.
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Setting Card 3: Saluran OFD API Integrations -->
+    <div class="item-card mb-3">
+      <div class="item-top-row">
+        <div class="item-info-col">
+          <div class="item-name-heading d-flex align-items-center gap-2">
+            <span><i class="bi bi-sliders text-danger me-1"></i> Integrasi Saluran OFD</span>
+          </div>
+          <div class="item-meta-outlet">GoFood, GrabFood, ShopeeFood Merchant APIs</div>
+        </div>
+        <div class="item-actions-col">
+          <div class="price-box">
+            <span class="rp-prefix">API</span>3/3 OK
+          </div>
+        </div>
+      </div>
+
+      <div class="channels-subcard-box mt-3">
+        <div class="channel-sub-row">
+          <div class="channel-brand-badge">
+            <span class="brand-dot-indicator" style="background-color: var(--primary-red);"></span>
+            <div>
+              <div class="channel-brand-title">GoFood Partner API</div>
+              <div class="channel-sub-meta">Merchant ID: GFD-8899210 &bull; Status Terkoneksi</div>
+            </div>
+          </div>
+          <span class="plat-avail-tag tag-avail"><i class="bi bi-check-circle-fill"></i> Terhubung</span>
+        </div>
+
+        <div class="channel-sub-row">
+          <div class="channel-brand-badge">
+            <span class="brand-dot-indicator" style="background-color: var(--green-main);"></span>
+            <div>
+              <div class="channel-brand-title">GrabFood Merchant API</div>
+              <div class="channel-sub-meta">Partner ID: GBF-4410982 &bull; Status Terkoneksi</div>
+            </div>
+          </div>
+          <span class="plat-avail-tag tag-avail"><i class="bi bi-check-circle-fill"></i> Terhubung</span>
+        </div>
+
+        <div class="channel-sub-row">
+          <div class="channel-brand-badge">
+            <span class="brand-dot-indicator" style="background-color: var(--orange-main);"></span>
+            <div>
+              <div class="channel-brand-title">ShopeeFood Partner API</div>
+              <div class="channel-sub-meta">Shop ID: SPF-7729103 &bull; Status Terkoneksi</div>
+            </div>
+          </div>
+          <span class="plat-avail-tag tag-avail"><i class="bi bi-check-circle-fill"></i> Terhubung</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline Action Footer (Menggantikan Sticky Bottom Bar) -->
+    <div class="card p-3 mb-4 border-0 shadow-sm" style="background: #FFFFFF; border-radius: 14px; border: 1px solid #E2E8F0 !important;">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="text-muted small" style="font-size: 12px;">
+          <i class="bi bi-info-circle me-1 text-primary"></i> Perubahan disimpan langsung ke server & database.
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold py-2 px-3 bg-white shadow-sm"
+            style="font-size: 12.5px; border-radius: 8px;" onclick="resetSettings()">
+            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Standar
+          </button>
+          <button type="button" class="btn btn-sm btn-danger fw-bold py-2 px-4 shadow-sm"
+            style="font-size: 12.5px; border-radius: 8px;" onclick="saveAllSettings()">
+            <i class="bi bi-check2-circle me-1"></i> Simpan Pengaturan
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Custom Floating Toast -->
+  <div id="settingsToast" class="settings-toast">
+    <i class="bi bi-check-circle-fill text-success" id="toastIcon"></i>
+    <span id="toastMessage">Pengaturan berhasil disimpan</span>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const storedOutletName = localStorage.getItem('foodmaster_selected_outlet_name');
+    let selectedOutlet = storedOutletName || 'Sambikerep';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const selector = document.getElementById('outletSelector');
+      if (selector) {
+        selector.value = selectedOutlet;
+      }
+      loadSettings();
+    });
+
+    function handleOutletChange(val) {
+      selectedOutlet = val;
+      const outletIdMap = { 'all': 0, 'Sambikerep': 1, 'Gwalk': 2, 'Northwest': 3 };
+      localStorage.setItem('foodmaster_selected_outlet_name', val);
+      localStorage.setItem('foodmaster_selected_outlet_id', String(outletIdMap[val] ?? 1));
+      showToast(`Outlet beralih ke: ${val === 'all' ? 'Semua Outlet' : val}`, 'success');
+    }
+
+    async function loadSettings() {
+      try {
+        const res = await fetch('/api/settings');
+        if (res.ok) {
+          const data = await res.json();
+          const s = data.settings || {};
+          if (s.owner_name) document.getElementById('ownerNameText').innerText = s.owner_name.value + ' (Owner)';
+          if (s.owner_phone) document.getElementById('ownerPhoneText').innerText = s.owner_phone.value;
+          if (s.notify_on_status_change) document.getElementById('checkNotifyStatusChange').checked = s.notify_on_status_change.value === '1';
+          if (s.notify_on_direct_ofd_change) document.getElementById('checkNotifyDirectOfd').checked = s.notify_on_direct_ofd_change.value === '1';
+          if (s.notify_on_mandatory_modifier_risk) document.getElementById('checkNotifyModifierRisk').checked = s.notify_on_mandatory_modifier_risk.value === '1';
+          if (s.default_reminder_hours) document.getElementById('selectDefaultReminder').value = s.default_reminder_hours.value;
+        }
+      } catch (err) {
+        console.warn('Load settings error:', err);
+      }
+    }
+
+    async function saveSettingQuick(key, value) {
+      try {
+        const res = await fetch('/api/settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ settings: { [key]: value } })
+        });
+        if (res.ok) {
+          showToast('Pengaturan berhasil diperbarui secara otomatis!', 'success');
+        }
+      } catch (err) {
+        showToast('Gagal menyimpan ke server.', 'warning');
+      }
+    }
+
+    async function saveAllSettings() {
+      const settingsPayload = {
+        notify_on_status_change: document.getElementById('checkNotifyStatusChange').checked ? '1' : '0',
+        notify_on_direct_ofd_change: document.getElementById('checkNotifyDirectOfd').checked ? '1' : '0',
+        notify_on_mandatory_modifier_risk: document.getElementById('checkNotifyModifierRisk').checked ? '1' : '0',
+        default_reminder_hours: document.getElementById('selectDefaultReminder').value
+      };
+
+      try {
+        const res = await fetch('/api/settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ settings: settingsPayload })
+        });
+        if (res.ok) {
+          showToast('Seluruh pengaturan berhasil disimpan dan aktif!', 'success');
+        } else {
+          showToast('Gagal menyimpan pengaturan.', 'warning');
+        }
+      } catch (err) {
+        showToast('Terjadi kesalahan jaringan.', 'warning');
+      }
+    }
+
+    function resetSettings() {
+      document.getElementById('checkNotifyStatusChange').checked = true;
+      document.getElementById('checkNotifyDirectOfd').checked = true;
+      document.getElementById('checkNotifyModifierRisk').checked = true;
+      document.getElementById('selectDefaultReminder').value = '1';
+      saveAllSettings();
+      showToast('Pengaturan dikembalikan ke konfigurasi standar!', 'info');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'info') {
+      const toast = document.getElementById('settingsToast');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.innerText = msg;
+      if (type === 'success') {
+        toastIcon.className = 'bi bi-check-circle-fill text-success';
+      } else if (type === 'warning') {
+        toastIcon.className = 'bi bi-exclamation-triangle-fill text-warning';
+      } else {
+        toastIcon.className = 'bi bi-info-circle-fill text-primary';
+      }
+
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+  </script>
+</body>
+</html>

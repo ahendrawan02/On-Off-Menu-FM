@@ -1,0 +1,19 @@
+# Server state files
+.server.log
+.server.pid
+.server.port
+
+# Database files
+database.sqlite
+backend/database.sqlite
+backend/database/foodmaster.sqlite
+*.sqlite
+*.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store

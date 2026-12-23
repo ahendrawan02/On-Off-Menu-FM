@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodMaster - Audit Log & Riwayat Aktivitas</title>
+  
+  <!-- Bootstrap 5 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    /* ==========================================
+       MODERN AUDIT LOG REDESIGN STYLES
+       ========================================== */
+    .audit-summary-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+    }
+    .audit-summary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .audit-summary-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .audit-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 576px) {
+      .audit-stat-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .audit-stat-pill-box {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .audit-stat-pill-box:hover {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+      transform: translateY(-1px);
+    }
+    .audit-stat-pill-box.active {
+      background: #EFF6FF;
+      border-color: #3B82F6;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.12);
+    }
+    .audit-stat-pill-box .num {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+    .audit-stat-pill-box .label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748B;
+      margin-top: 3px;
+    }
+
+    /* Filter Controls */
+    .audit-filter-section {
+      margin-bottom: 16px;
+    }
+    .audit-chips-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .audit-chip-btn {
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      color: #475569;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .audit-chip-btn:hover {
+      border-color: #CBD5E1;
+      background: #F8FAFC;
+    }
+    .audit-chip-btn.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    .audit-chip-btn.active-off {
+      background: #FEE2E2;
+      color: #DC2626;
+      border-color: #FECACA;
+    }
+    .audit-chip-btn.active-on {
+      background: #DCFCE7;
+      color: #15803D;
+      border-color: #BBF7D0;
+    }
+    .audit-chip-btn.active-sched {
+      background: #F3E8FF;
+      color: #7E22CE;
+      border-color: #E9D5FF;
+    }
+
+    /* Modern Audit Log Card */
+    .audit-log-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      transition: all 0.2s ease;
+    }
+    .audit-log-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+    .audit-log-card.is-off-card {
+      border-left: 4px solid #EF4444;
+    }
+    .audit-log-card.is-on-card {
+      border-left: 4px solid #22C55E;
+    }
+
+    .audit-log-main {
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .audit-action-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .audit-action-icon-box.is-off {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+    .audit-action-icon-box.is-on {
+      background: #DCFCE7;
+      color: #16A34A;
+    }
+    .audit-action-icon-box.is-bulk {
+      background: #EFF6FF;
+      color: #2563EB;
+    }
+
+    .audit-info-col {
+      flex: 1;
+      min-width: 0;
+    }
+    .audit-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .audit-item-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.2px;
+    }
+    .audit-meta-row {
+      font-size: 11.5px;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .audit-meta-row i {
+      font-size: 12px;
+    }
+    .meta-separator {
+      color: #CBD5E1;
+    }
+
+    /* Reason Bubble */
+    .audit-reason-bubble {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12px;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .audit-reminder-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #15803D;
+      background: #DCFCE7;
+      padding: 2px 7px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Status Column */
+    .audit-status-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .audit-transition-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .status-pill-badge {
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .status-pill-badge.status-ON {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+    .status-pill-badge.status-OFF {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+    .status-pill-badge.status-PARTIAL {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    /* Expand Trigger */
+    .audit-expand-trigger {
+      background: #F8FAFC;
+      border-top: 1px solid #F1F5F9;
+      padding: 7px 16px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748B;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .audit-expand-trigger:hover {
+      background: #F1F5F9;
+      color: #0F172A;
+    }
+
+    /* Expand Drawer Box */
+    .audit-drawer-content {
+      background: #FFFFFF;
+      border-top: 1px solid #E2E8F0;
+      padding: 12px 16px;
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .audit-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 576px) {
+      .audit-detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .audit-detail-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .audit-detail-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 2px;
+    }
+    .audit-detail-value {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    /* Toast Notification */
+    .audit-toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1060;
+    }
+    .audit-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top App Navigation (Identik dengan Gambar Acuan) -->
+  <nav class="app-navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <span>FoodMaster</span>
+        <span class="brand-dot"></span>
+      </a>
+
+      <div class="nav-tabs-group">
+        <a href="index.html" class="nav-pill-link"><i class="bi bi-toggle2-on"></i> Menu &amp; Modifier</a>
+      </div>
+
+      <!-- Profile Dropdown Menu (Audit Log, Staff & Settings berada di dalam Profile) -->
+      <div class="dropdown">
+        <button class="profile-dropdown-btn dropdown-toggle" type="button" id="userProfileDropdown"
+          data-bs-toggle="dropdown" aria-expanded="false" title="Menu Profil & Akses Cepat">
+          <i class="bi bi-person-circle text-danger" style="font-size: 19px;"></i>
+          <span class="d-none d-sm-inline fw-semibold text-dark" style="font-size: 13.5px; letter-spacing: -0.2px;">Rian Pratama</span>
+          <span class="profile-role-badge d-none d-md-inline">Owner</span>
+          <i class="bi bi-caret-down-fill text-secondary ms-0.5" style="font-size: 10px; color: #334155;"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end profile-dropdown-menu shadow-sm"
+          aria-labelledby="userProfileDropdown">
+          <li class="dropdown-header-user">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-person-circle text-danger fs-5"></i>
+              <div>
+                <div class="fw-bold text-dark" style="font-size: 13px;">Rian Pratama</div>
+                <div class="text-muted" style="font-size: 11px;">Owner &bull; Waroenk Uwenak</div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <a class="dropdown-item active" href="audit-log.html">
+              <i class="bi bi-journal-text text-danger fs-6"></i>
+              <div class="d-flex flex-column">
+                <span class="fw-semibold">Audit Log</span>
+                <small class="text-muted" style="font-size: 10.5px;">Riwayat aktivitas &amp; perubahan stok</small>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="staff-management.html">
+              <i class="bi bi-people text-secondary fs-6"></i>
+              <div class="d-flex flex-column">
+                <span class="fw-semibold">Staff (Wewenang &amp; Tim)</span>
+                <small class="text-muted" style="font-size: 10.5px;">Kelola hak akses &amp; wewenang kasir</small>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="settings.html">
+              <i class="bi bi-gear text-secondary fs-6"></i>
+              <div class="d-flex flex-column">
+                <span class="fw-semibold">Settings (Pengaturan)</span>
+                <small class="text-muted" style="font-size: 10.5px;">Notifikasi WhatsApp &amp; integrasi OFD</small>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Centered App Container (Max Width 680px) -->
+  <div class="app-frame-container">
+
+    <!-- 1. Pemilih Lokasi Outlet & Info Nama Outlet: Nama Outlet di atas, Lokasi Outlet di bawahnya -->
+    <div class="outlet-picker-card mb-3">
+      <!-- Baris Atas: Nama Outlet -->
+      <div class="outlet-picker-row pb-2 border-bottom">
+        <div class="outlet-picker-left">
+          <i class="bi bi-shop text-danger"></i>
+          <span class="outlet-picker-label">Nama Outlet:</span>
+        </div>
+        <div class="outlet-name-text">
+          Waroenk Uwenak
+        </div>
+      </div>
+
+      <!-- Baris Bawah: Lokasi Outlet -->
+      <div class="outlet-picker-row">
+        <div class="outlet-picker-left">
+          <i class="bi bi-geo-alt-fill text-danger"></i>
+          <span class="outlet-picker-label">Lokasi Outlet:</span>
+        </div>
+        <div class="outlet-picker-right">
+          <select id="outletSelector" class="outlet-select-input" onchange="handleOutletChange(this.value)">
+            <option value="all">Semua Outlet</option>
+            <option value="Sambikerep">Sambikerep</option>
+            <option value="Gwalk">Gwalk</option>
+            <option value="Northwest">Northwest</option>
+          </select>
+          <i class="bi bi-chevron-down outlet-picker-arrow"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Header Operational Summary Card (Desain Modern Bersih) -->
+    <div class="audit-summary-card">
+      <div class="audit-summary-header">
+        <div class="audit-summary-title">
+          <i class="bi bi-shield-check text-primary fs-5"></i>
+          <span>Ringkasan Riwayat Perubahan Status</span>
+        </div>
+        <div class="live-status-pill">
+          <span class="live-status-dot"></span>
+          <span>Audit Trail Aktif</span>
+        </div>
+      </div>
+
+      <!-- 4 Quick Stats Filter Pills -->
+      <div class="audit-stat-grid">
+        <div class="audit-stat-pill-box active" id="statBoxAll" onclick="setAuditStatusFilter('all')">
+          <div class="num text-dark" id="auditCountTotal">0</div>
+          <div class="label">Total Riwayat</div>
+        </div>
+        <div class="audit-stat-pill-box" id="statBoxOff" onclick="setAuditStatusFilter('OFF')">
+          <div class="num text-danger" id="auditCountOff">0</div>
+          <div class="label">Penonaktifan (OFF)</div>
+        </div>
+        <div class="audit-stat-pill-box" id="statBoxOn" onclick="setAuditStatusFilter('ON')">
+          <div class="num text-success" id="auditCountOn">0</div>
+          <div class="label">Pengaktifan (ON)</div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-2.5 pt-2 border-top text-muted" style="font-size: 11.5px;">
+        <span><i class="bi bi-clock-history me-1 text-primary"></i>Sinkronisasi otomatis setiap 5 menit</span>
+        <span id="auditLiveBadge"><i class="bi bi-database-check text-success me-1"></i>Database Terkoneksi</span>
+      </div>
+    </div>
+
+    <!-- Action Toolbar (Menggantikan Sticky Bottom Bar) -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+      <div class="fw-bold text-dark d-flex align-items-center gap-1.5" style="font-size: 13px;">
+        <i class="bi bi-clock-history text-danger"></i> Log Aktivitas & Bukti Eksekusi
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold py-1.5 px-3 bg-white shadow-sm"
+          style="font-size: 12px; border-radius: 8px;" onclick="exportAuditCsv()">
+          <i class="bi bi-download text-danger me-1"></i> Unduh Laporan Log (CSV)
+        </button>
+        <button type="button" class="btn btn-sm btn-danger fw-bold py-1.5 px-3 shadow-sm"
+          style="font-size: 12px; border-radius: 8px;" onclick="refreshAuditData()">
+          <i class="bi bi-arrow-clockwise me-1"></i> Perbarui Riwayat
+        </button>
+      </div>
+    </div>
+
+    <!-- 3. Search Box Wrap -->
+    <div class="search-box-wrap mb-2.5">
+      <i class="bi bi-search"></i>
+      <input type="text" id="auditSearchInput" class="search-input" placeholder="Cari nama menu, aktor, atau alasan perubahan..." oninput="handleSearch(this.value)">
+      <button type="button" class="btn btn-sm btn-link text-muted p-0 me-2" id="btnClearSearch" style="display: none;" onclick="clearSearch()">
+        <i class="bi bi-x-circle-fill"></i>
+      </button>
+    </div>
+
+    <!-- 4. Filter Chips: Kategori & Status -->
+    <div class="audit-filter-section">
+      <!-- Row 1: Tipe Item -->
+      <div class="audit-chips-group">
+        <span class="text-muted fw-bold me-1" style="font-size: 11px;">Tipe:</span>
+        <button type="button" class="audit-chip-btn active" id="chipTypeAll" onclick="setAuditTypeFilter('all', this)">
+          Semua
+        </button>
+        <button type="button" class="audit-chip-btn" onclick="setAuditTypeFilter('Menu', this)">
+          <i class="bi bi-grid-fill text-danger"></i> Menu
+        </button>
+        <button type="button" class="audit-chip-btn" onclick="setAuditTypeFilter('Modifier', this)">
+          <i class="bi bi-layers-fill text-warning"></i> Variasi (Modifier)
+        </button>
+        <button type="button" class="audit-chip-btn" onclick="setAuditTypeFilter('Bulk', this)">
+          <i class="bi bi-collection-fill text-primary"></i> Aksi Massal / Kelompok
+        </button>
+      </div>
+
+      <!-- Row 2: Aktor -->
+      <div class="audit-chips-group">
+        <span class="text-muted fw-bold me-1" style="font-size: 11px;">Aktor:</span>
+        <button type="button" class="audit-chip-btn active" id="chipActorAll" onclick="setAuditActorFilter('all', this)">
+          Semua Aktor
+        </button>
+        <button type="button" class="audit-chip-btn" onclick="setAuditActorFilter('owner', this)">
+          <i class="bi bi-person-fill text-primary"></i> Owner (Rian Pratama)
+        </button>
+        <button type="button" class="audit-chip-btn" onclick="setAuditActorFilter('staff', this)">
+          <i class="bi bi-person text-secondary"></i> Staff (Dimas Anggara)
+        </button>
+      </div>
+    </div>
+
+    <!-- 5. Audit Log Items List Container -->
+    <div id="auditLogContainer">
+      <div class="text-center py-5 bg-white rounded-3 border">
+        <div class="spinner-border spinner-border-sm text-danger" role="status"></div>
+        <div class="text-muted small mt-2">Memuat riwayat aktivitas langsung dari server...</div>
+      </div>
+    </div>
+
+    <!-- Tombol Muat Lebih Banyak jika log banyak -->
+    <div id="loadMoreWrap" class="text-center my-3" style="display: none;">
+      <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold px-4 py-1.5" style="border-radius: 20px; font-size: 12px;" onclick="loadMoreLogs()">
+        <i class="bi bi-chevron-down me-1"></i> Muat Riwayat Lainnya (<span id="remainingCount">0</span>)
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Custom Floating Toast -->
+  <div id="auditToast" class="audit-toast">
+    <i class="bi bi-check-circle-fill text-success" id="toastIcon"></i>
+    <span id="toastMessage">Pesan pemberitahuan</span>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/mock-data.js"></script>
+
+  <script>
+    let rawAuditLogs = [];
+    const storedOutletName = localStorage.getItem('foodmaster_selected_outlet_name');
+    let selectedOutlet = storedOutletName || 'Sambikerep';
+    let searchQuery = '';
+    let activeTypeFilter = 'all';
+    let activeStatusFilter = 'all';
+    let activeActorFilter = 'all';
+    let expandedLogMap = { 137: true, 1: true };
+    let displayLimit = 25;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const selector = document.getElementById('outletSelector');
+      if (selector) {
+        selector.value = selectedOutlet;
+      }
+      fetchAuditLogs();
+    });
+
+    async function fetchAuditLogs() {
+      try {
+        const res = await fetch('/api/audit-logs?limit=150');
+        if (res.ok) {
+          const data = await res.json();
+          rawAuditLogs = (data.logs || []).map(normalizeLogItem);
+        } else {
+          throw new Error('API request failed');
+        }
+      } catch (err) {
+        console.warn('Fallback to mock data:', err);
+        const mockLogs = window.mockStore ? window.mockStore.getAuditLogs() : [];
+        rawAuditLogs = mockLogs.map(normalizeMockItem);
+      }
+      renderAuditDashboard();
+    }
+
+    function normalizeLogItem(log) {
+      return {
+        id: log.id,
+        timestamp: log.timestamp || '',
+        outlet: log.outlet_name || 'Sambikerep',
+        platform: log.platform || 'Semua Platform',
+        itemName: log.item_name || 'Menu',
+        itemType: log.item_type || 'Menu',
+        statusBefore: log.status_before || 'ON',
+        statusRequested: log.status_requested || 'OFF',
+        statusActual: log.status_actual || 'OFF',
+        actor: log.actor_name || 'Rian Pratama',
+        actorType: log.actor_type || 'Owner',
+        actionType: log.action_type || 'Perubahan Status',
+        result: log.result || 'Berhasil',
+        reason: log.reason || '',
+        reminder: log.reminder_note || ''
+      };
+    }
+
+    function normalizeMockItem(log, idx) {
+      return {
+        id: log.id || (idx + 1),
+        timestamp: log.timestamp || '',
+        outlet: log.outlet || 'Sambikerep',
+        platform: log.platform || 'Semua Platform',
+        itemName: log.itemName || 'Menu',
+        itemType: log.itemType || 'Menu',
+        statusBefore: log.statusBefore || 'ON',
+        statusRequested: log.statusRequested || 'OFF',
+        statusActual: log.statusActual || 'OFF',
+        actor: log.actor || 'Rian Pratama',
+        actorType: (log.actor && log.actor.includes('Staff')) ? 'Staff' : 'Owner',
+        actionType: log.actionType || 'Perubahan Status',
+        result: log.result || 'Berhasil',
+        reason: log.reason || '',
+        reminder: log.reminder || ''
+      };
+    }
+
+    function handleOutletChange(val) {
+      selectedOutlet = val;
+      const outletIdMap = { 'all': 0, 'Sambikerep': 1, 'Gwalk': 2, 'Northwest': 3 };
+      localStorage.setItem('foodmaster_selected_outlet_name', val);
+      localStorage.setItem('foodmaster_selected_outlet_id', String(outletIdMap[val] ?? 1));
+      displayLimit = 25;
+      renderAuditDashboard();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('btnClearSearch').style.display = searchQuery ? 'inline-block' : 'none';
+      displayLimit = 25;
+      renderAuditDashboard();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('auditSearchInput');
+      if (input) input.value = '';
+      searchQuery = '';
+      document.getElementById('btnClearSearch').style.display = 'none';
+      renderAuditDashboard();
+    }
+
+    function setAuditTypeFilter(type, el) {
+      activeTypeFilter = type;
+      document.querySelectorAll('.audit-chips-group:nth-child(1) .audit-chip-btn').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      displayLimit = 25;
+      renderAuditDashboard();
+    }
+
+    function setAuditActorFilter(actor, el) {
+      activeActorFilter = actor;
+      document.querySelectorAll('.audit-chips-group:nth-child(2) .audit-chip-btn').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      displayLimit = 25;
+      renderAuditDashboard();
+    }
+
+    function setAuditStatusFilter(status) {
+      activeStatusFilter = status;
+      document.querySelectorAll('.audit-stat-pill-box').forEach(b => b.classList.remove('active'));
+      
+      if (status === 'all') document.getElementById('statBoxAll').classList.add('active');
+      else if (status === 'OFF') document.getElementById('statBoxOff').classList.add('active');
+      else if (status === 'ON') document.getElementById('statBoxOn').classList.add('active');
+      
+      displayLimit = 25;
+      renderAuditDashboard();
+    }
+
+    function toggleLogExpand(id) {
+      expandedLogMap[id] = !expandedLogMap[id];
+      renderAuditListOnly();
+    }
+
+    function loadMoreLogs() {
+      displayLimit += 25;
+      renderAuditDashboard();
+    }
+
+    function getFilteredLogs() {
+      return rawAuditLogs.filter(l => {
+        // Outlet filter
+        if (selectedOutlet !== 'all' && l.outlet && !l.outlet.toLowerCase().includes(selectedOutlet.toLowerCase())) {
+          return false;
+        }
+
+        // Type filter
+        if (activeTypeFilter !== 'all') {
+          if (activeTypeFilter === 'Bulk') {
+            if (!l.actionType.toLowerCase().includes('bulk') && !l.actionType.toLowerCase().includes('kelompok')) return false;
+          } else if (!l.itemType.toLowerCase().includes(activeTypeFilter.toLowerCase())) {
+            return false;
+          }
+        }
+
+        // Status filter
+        if (activeStatusFilter !== 'all') {
+          if (l.statusActual !== activeStatusFilter) return false;
+        }
+
+        // Actor filter
+        if (activeActorFilter !== 'all') {
+          if (activeActorFilter === 'owner' && !l.actorType.toLowerCase().includes('owner')) return false;
+          if (activeActorFilter === 'staff' && !l.actorType.toLowerCase().includes('staff')) return false;
+        }
+
+        // Search query
+        if (searchQuery) {
+          const matchName = l.itemName && l.itemName.toLowerCase().includes(searchQuery);
+          const matchActor = l.actor && l.actor.toLowerCase().includes(searchQuery);
+          const matchReason = l.reason && l.reason.toLowerCase().includes(searchQuery);
+          const matchOutlet = l.outlet && l.outlet.toLowerCase().includes(searchQuery);
+          if (!matchName && !matchActor && !matchReason && !matchOutlet) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function renderAuditDashboard() {
+      // 1. Calculate stats across current outlet
+      const outletLogs = selectedOutlet === 'all' 
+        ? rawAuditLogs 
+        : rawAuditLogs.filter(l => l.outlet && l.outlet.toLowerCase().includes(selectedOutlet.toLowerCase()));
+
+      let countOff = 0, countOn = 0;
+      outletLogs.forEach(l => {
+        if (l.statusActual === 'OFF') countOff++;
+        else if (l.statusActual === 'ON') countOn++;
+      });
+
+      document.getElementById('auditCountTotal').innerText = outletLogs.length;
+      document.getElementById('auditCountOff').innerText = countOff;
+      document.getElementById('auditCountOn').innerText = countOn;
+
+      renderAuditListOnly();
+    }
+
+    function renderAuditListOnly() {
+      const container = document.getElementById('auditLogContainer');
+      const filtered = getFilteredLogs();
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-5 bg-white rounded-3 border">
+            <i class="bi bi-journal-x text-muted fs-1"></i>
+            <div class="fw-bold mt-2" style="font-size: 14px;">Tidak Ada Catatan Riwayat</div>
+            <div class="text-muted small mt-1">Belum ada riwayat aktivitas yang sesuai dengan kriteria filter saat ini.</div>
+            <button type="button" class="btn btn-sm btn-outline-danger mt-3 fw-bold" onclick="resetAllFilters()">
+              <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Semua Filter
+            </button>
+          </div>
+        `;
+        document.getElementById('loadMoreWrap').style.display = 'none';
+        return;
+      }
+
+      const visibleLogs = filtered.slice(0, displayLimit);
+
+      container.innerHTML = visibleLogs.map(log => {
+        const isOff = log.statusActual === 'OFF';
+        const isOn = log.statusActual === 'ON';
+        const isBulk = log.actionType && log.actionType.toLowerCase().includes('bulk');
+        const isExpanded = !!expandedLogMap[log.id];
+
+        let iconBoxClass = isOff ? 'is-off' : (isOn ? 'is-on' : 'is-bulk');
+        let iconName = isOff ? 'bi-slash-circle-fill' : (isOn ? 'bi-power' : 'bi-collection-fill');
+        let cardBorderClass = isOff ? 'is-off-card' : (isOn ? 'is-on-card' : '');
+
+        // Format timestamp nicely
+        let timeDisplay = log.timestamp;
+        try {
+          const d = new Date(log.timestamp.replace(' ', 'T'));
+          if (!isNaN(d.getTime())) {
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const day = d.getDate();
+            const mon = months[d.getMonth()];
+            const yr = d.getFullYear();
+            const hr = String(d.getHours()).padStart(2, '0');
+            const mn = String(d.getMinutes()).padStart(2, '0');
+            timeDisplay = `${day} ${mon} ${yr}, ${hr}:${mn} WIB`;
+          }
+        } catch (e) {}
+
+        const isOwner = log.actorType.toLowerCase().includes('owner');
+
+        return `
+          <div class="audit-log-card ${cardBorderClass}">
+            <div class="audit-log-main">
+              <!-- Action Icon Box -->
+              <div class="audit-action-icon-box ${iconBoxClass}" title="${log.statusActual}">
+                <i class="bi ${iconName}"></i>
+              </div>
+
+              <!-- Main Info Column -->
+              <div class="audit-info-col">
+                <div class="audit-title-row">
+                  <span class="audit-item-title">${log.itemName}</span>
+                  <span class="badge ${log.itemType === 'Modifier' ? 'bg-warning-subtle text-warning-emphasis border border-warning-subtle' : 'bg-primary-subtle text-primary border border-primary-subtle'}" style="font-size: 10.5px; border-radius: 6px;">
+                    ${log.itemType}
+                  </span>
+                  <span class="badge bg-light text-secondary border" style="font-size: 10.5px; border-radius: 6px;">
+                    <i class="bi bi-geo-alt-fill text-danger me-0.5"></i> ${log.outlet}
+                  </span>
+                  ${isBulk ? '<span class="badge bg-purple-subtle text-purple border" style="font-size: 10.5px; border-radius: 6px; background: #F3E8FF; color: #7E22CE;"><i class="bi bi-collection me-0.5"></i> Aksi Massal</span>' : ''}
+                </div>
+
+                <!-- Meta Row: Time, Actor, Platform -->
+                <div class="audit-meta-row">
+                  <span title="Waktu Perubahan"><i class="bi bi-clock me-1 text-muted"></i>${timeDisplay}</span>
+                  <span class="meta-separator">&bull;</span>
+                  <span title="Aktor yang melakukan"><i class="bi bi-person-fill me-1 text-muted"></i><strong>${log.actor}</strong> <span class="badge ${isOwner ? 'bg-primary-subtle text-primary border border-primary-subtle' : 'bg-secondary-subtle text-secondary'}" style="font-size: 10px; padding: 2px 6px;">${log.actorType}</span></span>
+                  <span class="meta-separator">&bull;</span>
+                  <span title="Platform OFD"><i class="bi bi-phone me-1 text-muted"></i>${log.platform}</span>
+                </div>
+
+                <!-- Reason & WA Reminder Speech Bubble -->
+                ${log.reason ? `
+                  <div class="audit-reason-bubble ${isOn ? 'is-on-reason' : ''}">
+                    <i class="bi bi-chat-quote-fill ${isOff ? 'text-danger' : 'text-success'}"></i>
+                    <span>"${log.reason}"</span>
+                    ${log.reminder && log.reminder !== '-' ? `
+                      <span class="audit-reminder-tag ms-auto">
+                        <i class="bi bi-whatsapp me-1"></i> ${log.reminder}
+                      </span>
+                    ` : ''}
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Right: Status Transition -->
+              <div class="audit-status-col">
+                <div class="audit-transition-pill" title="Perubahan Status">
+                  <span class="status-pill-badge status-${log.statusBefore}">${log.statusBefore}</span>
+                  <i class="bi bi-arrow-right text-muted"></i>
+                  <span class="status-pill-badge status-${log.statusActual}">${log.statusActual}</span>
+                </div>
+                <div class="small fw-bold text-success d-flex align-items-center" style="font-size: 11px;">
+                  <i class="bi bi-check2-circle me-1"></i>${log.result || 'Berhasil'}
+                </div>
+              </div>
+            </div>
+
+            <!-- Expandable Drawer Trigger -->
+            <div class="audit-expand-trigger" onclick="toggleLogExpand(${log.id})">
+              <span><i class="bi bi-sliders me-1.5 text-primary"></i> ${isExpanded ? 'Tutup Rincian Aktivitas' : 'Lihat Rincian Aktivitas &amp; Hasil Eksekusi'}</span>
+              <i class="bi ${isExpanded ? 'bi-chevron-up' : 'bi-chevron-down'}" style="font-size: 11px;"></i>
+            </div>
+
+            <!-- Drawer Content -->
+            ${isExpanded ? `
+              <div class="audit-drawer-content">
+                <div class="audit-detail-grid">
+                  <div class="audit-detail-item">
+                    <div class="audit-detail-label">Metode / Trigger Aksi</div>
+                    <div class="audit-detail-value">${log.actionType || 'Saklar Cepat Dashboard'}</div>
+                  </div>
+                  <div class="audit-detail-item">
+                    <div class="audit-detail-label">Transisi Status</div>
+                    <div class="audit-detail-value">
+                      <span class="text-muted">${log.statusBefore}</span> &rarr; 
+                      <span class="fw-bold ${isOn ? 'text-success' : (isOff ? 'text-danger' : 'text-purple')}">${log.statusActual}</span>
+                      <span class="text-muted fw-normal" style="font-size: 11px;">(Target: ${log.statusRequested})</span>
+                    </div>
+                  </div>
+                  <div class="audit-detail-item">
+                    <div class="audit-detail-label">Saluran Terdampak</div>
+                    <div class="audit-detail-value d-flex align-items-center gap-1.5 flex-wrap mt-0.5">
+                      <span class="badge bg-danger-subtle text-danger border" style="font-size: 10px;">GoFood</span>
+                      <span class="badge bg-success-subtle text-success border" style="font-size: 10px;">GrabFood</span>
+                      <span class="badge bg-warning-subtle text-danger border" style="font-size: 10px;">ShopeeFood</span>
+                    </div>
+                  </div>
+                  <div class="audit-detail-item">
+                    <div class="audit-detail-label">Notifikasi WhatsApp Owner</div>
+                    <div class="audit-detail-value text-success" style="font-size: 12px;">
+                      <i class="bi bi-whatsapp me-1"></i>${log.reminder && log.reminder !== '-' ? log.reminder : 'Tidak aktif / dibatalkan'}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Show/hide load more button
+      const loadMoreWrap = document.getElementById('loadMoreWrap');
+      if (filtered.length > displayLimit) {
+        loadMoreWrap.style.display = 'block';
+        document.getElementById('remainingCount').innerText = filtered.length - displayLimit;
+      } else {
+        loadMoreWrap.style.display = 'none';
+      }
+    }
+
+    function resetAllFilters() {
+      searchQuery = '';
+      activeTypeFilter = 'all';
+      activeStatusFilter = 'all';
+      activeActorFilter = 'all';
+      const input = document.getElementById('auditSearchInput');
+      if (input) input.value = '';
+      document.getElementById('btnClearSearch').style.display = 'none';
+      document.querySelectorAll('.audit-chip-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('chipTypeAll').classList.add('active');
+      document.getElementById('chipActorAll').classList.add('active');
+      document.querySelectorAll('.audit-stat-pill-box').forEach(b => b.classList.remove('active'));
+      document.getElementById('statBoxAll').classList.add('active');
+      displayLimit = 25;
+      renderAuditDashboard();
+    }
+
+    async function refreshAuditData() {
+      const btn = event?.currentTarget;
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status"></span> Memperbarui...';
+      }
+      await fetchAuditLogs();
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Perbarui Riwayat';
+      }
+      showToast('Riwayat audit log berhasil diperbarui!', 'success');
+    }
+
+    function exportAuditCsv() {
+      const filtered = getFilteredLogs();
+      if (filtered.length === 0) {
+        showToast('Tidak ada data audit log untuk diekspor.', 'warning');
+        return;
+      }
+
+      // Build CSV String
+      const headers = ['ID', 'Waktu', 'Outlet', 'Nama Item', 'Tipe Item', 'Status Awal', 'Status Akhir', 'Aktor', 'Tipe Aktor', 'Aksi', 'Platform', 'Alasan', 'WhatsApp Note'];
+      const rows = filtered.map(l => [
+        l.id,
+        `"${l.timestamp}"`,
+        `"${l.outlet}"`,
+        `"${l.itemName.replace(/"/g, '""')}"`,
+        `"${l.itemType}"`,
+        `"${l.statusBefore}"`,
+        `"${l.statusActual}"`,
+        `"${l.actor}"`,
+        `"${l.actorType}"`,
+        `"${l.actionType}"`,
+        `"${l.platform}"`,
+        `"${(l.reason || '').replace(/"/g, '""')}"`,
+        `"${(l.reminder || '').replace(/"/g, '""')}"`
+      ]);
+
+      const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `FoodMaster_Audit_Log_${selectedOutlet}_${dateStr}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast(`Berhasil mengekspor ${filtered.length} riwayat ke file CSV!`, 'success');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'info') {
+      const toast = document.getElementById('auditToast');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.innerText = msg;
+      if (type === 'success') {
+        toastIcon.className = 'bi bi-check-circle-fill text-success';
+      } else if (type === 'warning') {
+        toastIcon.className = 'bi bi-exclamation-triangle-fill text-warning';
+      } else {
+        toastIcon.className = 'bi bi-info-circle-fill text-primary';
+      }
+
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
